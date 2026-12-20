@@ -7,15 +7,6 @@
 <meta name="description" content="46 套原创 UI 风格，免费可用，含 18 套青花斗彩中国城市系列（地标开光插画，藏彩蛋）。挑一套，复制或下载设计规范，粘贴给 AI 就能照着生成页面。" />
 <link rel="icon" href="data:," />
 <title>UI 风格库 · 46 套原创风格，复制规范给 AI</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="UI风格库 · 46套原创风格，复制规范给AI">
-<meta property="og:description" content="挑一套，点复制给AI，整套配色字体组件规范直接粘贴生成页面。含18套青花斗彩中国城市系列。">
-<meta property="og:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UI风格库 · 46套原创风格，复制规范给AI">
-<meta name="twitter:description" content="挑一套，点复制给AI，整套设计规范直接粘贴生成页面。">
-<meta name="twitter:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
-
 <style>
   :root{
     color-scheme: light;
@@ -292,16 +283,24 @@
     background:#b03a2e;color:#fff7ec;font-size:.72rem;font-weight:700;font-family:"STKaiti","KaiTi","Songti SC",serif;transform:rotate(-3deg)}
   .card .school-line{margin-top:.55rem}
   .feat-info .school-line{font-size:.8125rem}
-  .city-stage{height:16.75rem;background:#f8f4ea}
+  .city-stage{height:15.5rem;background:#f8f4ea}
   .city-art{position:absolute;inset:0}
   .city-art svg{width:100%;height:100%;display:block}
-  .city-phone{position:absolute;right:.9rem;bottom:-3.4rem;z-index:2;transform:rotate(2deg);pointer-events:none}
+  .city-phone{position:absolute;right:.55rem;bottom:-2.5rem;z-index:2;transform:rotate(2deg);pointer-events:none}
   .feat-art{position:absolute;inset:0;background:#faf6ee}
   .feat-art svg{width:100%;height:100%;display:block}
   .detail-art{border-radius:1.25rem;overflow:hidden;border:1px solid #2c2c30;margin-bottom:1rem;background:#f8f4ea;aspect-ratio:3/2}
   .detail-art svg{width:100%;height:100%;display:block}
   .screens.city figcaption{color:#12315e;text-shadow:none}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="UI风格库 · 46套原创风格，复制规范给AI">
+<meta property="og:description" content="挑一套，点复制给AI，整套配色字体组件规范直接粘贴生成页面。含18套青花斗彩中国城市系列，每城藏彩蛋。">
+<meta property="og:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UI风格库 · 46套原创风格，复制规范给AI">
+<meta name="twitter:description" content="挑一套，点复制给AI，整套设计规范直接粘贴生成页面。">
+<meta name="twitter:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
 </head>
 <body>
 <main class="wrap">
@@ -544,6 +543,21 @@ function statusBar(p){
 function homeScreen(s,p){
   var card = cardCss(s,p);
   var btnR = s.radius === 0 ? 0 : 999;
+  if (s.layout === "editorial" && s.school) {
+    var rows = [0,1].map(function(i){
+      return '<div style="' + card + 'padding:9px 11px;display:flex;flex-direction:column;gap:5px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:9px;font-weight:700;color:' + p.ink + '">' + (i ? "本地生活" : "地标开光") + '</span>' +
+        '<span style="width:14px;height:14px;border-radius:3px;background:#B03A2E;color:#FFF7EC;font-size:8px;display:grid;place-items:center;transform:rotate(-3deg)">' + s.city.charAt(0) + '</span></div>' +
+        bar("86%",p.ink,.32,5) + bar("62%",p.ink,.18,5) + '</div>';
+    }).join("");
+    return '<div style="padding:6px 14px;display:flex;flex-direction:column;gap:8px">' +
+      '<div style="text-align:center;font-size:8.5px;letter-spacing:2px;white-space:nowrap;color:' + p.primary + ';font-weight:700">青花斗彩 · ' + s.city + '</div>' +
+      '<div style="border-top:2px solid ' + p.primary + ';border-bottom:.5px solid ' + p.primary + ';height:3px"></div>' +
+      '<div style="font-size:19px;line-height:1.25;font-weight:800;color:' + p.ink + '">' + (s.headline || s.city) + '</div>' +
+      '<div style="font-size:8px;color:' + p.primary + ';font-weight:700;letter-spacing:1px">' + esc(s.landmark || "") + '</div>' +
+      rows +
+      '<div style="background:' + p.primary + ';color:#fff;text-align:center;font-size:11px;font-weight:700;padding:9px 0;border-radius:999px">找彩蛋 · ' + esc(s.eggs || "") + '</div></div>';
+  }
   if (s.layout === "editorial") {
     var cols = [0,1].map(function(){
       return '<div style="flex:1;display:flex;flex-direction:column;gap:5px">' +
@@ -761,7 +775,7 @@ STYLES.forEach(function(s){
   var m = CITY_META[s.id];
   if (!m) return;
   s.school = CITY_SCHOOL; s.landmark = m.landmark; s.life = m.life;
-  s.mode = "light"; s.font = "serif"; s.radius = 14; s.border = "hairline"; s.shadow = "soft";
+  s.mode = "light"; s.font = "serif"; s.layout = "editorial"; s.radius = 14; s.border = "hairline"; s.shadow = "soft";
   s.colors = ["#F9F5EC", "#FFFEF9", "#2A4A73", "#4A74AC", "#B03A2E"];
   s.vibe = s.vibe + "，整座城以青花斗彩描绘：白瓷底、钴蓝淡描、本地淡彩点缀、小红印章点题";
   s.fontSpec = "标题书法/衬线大字（STKaiti / Songti SC / Noto Serif SC），城市名竖排题字；正文无衬线 15px 行高 1.8；英文小字全大写拉开字距";
@@ -1061,21 +1075,25 @@ function sceneShanghai(){
 function sceneBeijing(){
   var C = ART, out = cloud(150,52,.95,.8) + cloud(246,70,.8,.65) + birds(262,48,.9,.6) + farMountains(158,30,.65);
   /* 天坛祈年殿（右远景） */
-  var tx = 272;
-  out += rect(tx-24,158,48,10,C.wash,1) + rect(tx-18,148,36,10,C.faint,1);
-  out += path('M'+(tx-27)+' 148 Q'+tx+' 132 '+(tx+27)+' 148 Q'+tx+' 142 '+(tx-27)+' 148 Z', C.main,.95);
-  out += rect(tx-13,132,26,10,C.faint,1);
-  out += path('M'+(tx-21)+' 132 Q'+tx+' 118 '+(tx+21)+' 132 Q'+tx+' 127 '+(tx-21)+' 132 Z', C.deep,.95);
-  out += path('M'+(tx-14)+' 118 Q'+tx+' 104 '+(tx+14)+' 118 Q'+tx+' 113 '+(tx-14)+' 118 Z', C.deep);
-  out += circ(tx,102,2.6,C.main) + line(tx,104,tx,110,C.deep,1.6);
+  var tx = 274;
+  out += ell(tx,186,34,6,C.wash,1,C.deep,1.2) + ell(tx,180,28,5,C.faint,1,C.mid,1.1);
+  out += rect(tx-20,150,40,30,C.faint,.98) + '<rect x="'+(tx-20)+'" y="150" width="40" height="30" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  for (var ci=0;ci<5;ci++) out += line(tx-16+ci*8,152,tx-16+ci*8,178,C.deep,1.8,.85);
+  out += lattice(tx-9,158,18,16,C.mid);
+  out += path('M'+(tx-30)+' 152 Q'+tx+' 134 '+(tx+30)+' 152 Q'+tx+' 144 '+(tx-30)+' 152 Z', C.main,.96,C.deep,1.2);
+  out += rect(tx-14,128,28,12,C.faint,.98) + '<rect x="'+(tx-14)+'" y="128" width="28" height="12" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>';
+  out += path('M'+(tx-23)+' 130 Q'+tx+' 114 '+(tx+23)+' 130 Q'+tx+' 123 '+(tx-23)+' 130 Z', C.deep,.96,C.deep,1.2);
+  out += path('M'+(tx-15)+' 116 Q'+tx+' 100 '+(tx+15)+' 116 Q'+tx+' 110 '+(tx-15)+' 116 Z', C.deep,.98,C.deep,1.2);
+  out += circ(tx,97,3,C.yellow,.98,C.deep,1) + line(tx,100,tx,106,C.deep,1.8);
   out += tree(238,176,.6,.75) + tree(306,178,.55,.7);
   /* 故宫角楼（左中主角）+ 石基座 + 筒子河 */
   out += rect(126,168,104,20,C.wash,1) + '<rect x="126" y="168" width="104" height="20" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
   for (var i=0;i<7;i++) out += line(134+i*15,168,134+i*15,188,C.mid,1.1,.6);
-  out += pavilion(178,170,104,3,34);
+  out += rect(122,158,112,14,"#E9B9A8",.55) + pavilion(178,170,104,3,34) +
+    path('M138 74 h80 M146 106 h64', "none", .9, C.ochre, 2.2);
   out += pine(128,188,.95) + tree(232,190,.7,.9);
   /* 胡同门楼（右前景） */
-  out += house(252,196,52,34,13) + lantern(258,176,.8);
+  out += lantern(246,184,.75);
   out += seaWaves(192,32) + waterLines(196,2,false);
   return out;
 }
@@ -1120,9 +1138,9 @@ function sceneGuangzhou(){
   out += circ(132,122,3,C.main) + circ(152,120,3,C.deep);
   /* 小蛮腰（中）扭转格构 */
   var cx = 222;
-  out += path('M'+(cx-17)+' 190 C'+(cx-8)+' 140 '+(cx-7)+' 100 '+(cx-11)+' 52 L'+(cx+11)+' 52 C'+(cx+7)+' 100 '+(cx+8)+' 140 '+(cx+17)+' 190 Z', C.faint,.95,C.deep,1.5);
+  out += path('M'+(cx-18)+' 190 C'+(cx-9)+' 150 '+(cx-6)+' 118 '+(cx-9)+' 52 L'+(cx+9)+' 52 C'+(cx+6)+' 118 '+(cx+9)+' 150 '+(cx+18)+' 190 Z', C.faint,.95,C.deep,1.5);
   for (var i=0;i<7;i++){
-    var t=i/6, yy=182-t*124, ww=16-Math.sin(t*Math.PI)*6.5;
+    var t=i/6, yy=182-t*124, ww=17-Math.sin(t*Math.PI)*8;
     out += ell(cx,yy,ww,3.6,"none",.85,C.mid,1.3);
     if (i<6) out += line(cx-ww,yy,cx+ww-2,yy-20,C.mid,1.1,.65) + line(cx+ww,yy,cx-ww+2,yy-20,C.mid,1.1,.65);
   }
@@ -1197,14 +1215,15 @@ function sceneChangsha(){
   /* 岳麓书院门楼（左） */
   out += house(118,184,64,48,18);
   out += rect(140,146,20,26,C.faint,1) + '<rect x="140" y="146" width="20" height="26" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>' +
-    '<text x="150" y="158" text-anchor="middle" font-size="9.5" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700"><tspan x="150" dy="0">岳</tspan><tspan x="150" dy="11">麓</tspan></text>';
+    '<text x="150" y="156" text-anchor="middle" font-size="9.5" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700"><tspan x="150" dy="0">岳麓</tspan><tspan x="150" dy="11">书院</tspan></text>';
   out += tree(196,190,.72,.9);
   /* 橘子洲大桥 + 洲头（右） */
   out += path('M196 196 Q258 178 316 194 L316 204 L196 204 Z', C.mid,.5);
   out += line(188,172,316,164,C.deep,3);
   [214,252,290].forEach(function(x){ out += rect(x,158,6,30,C.wash,1) + '<rect x="'+x+'" y="158" width="6" height="30" fill="none" stroke="'+C.deep+'" stroke-width="1.1"/>'; });
   out += path('M190 170 L217 156 L255 168 L293 154 L316 162', "none", .85, C.mid, 1.5);
-  out += tree(268,196,.58,.9) + tree(298,198,.5,.85);
+  out += tree(268,196,.58,.9) + tree(298,198,.5,.85) +
+    circ(258,172,3.4,C.ochre,.95) + circ(278,166,3,C.redSoft,.9) + circ(296,176,3.2,C.ochre,.95) + pavilion(238,190,30,1,24);
   /* 夜市招牌（青花描边霓虹）+ 辣椒串 */
   out += rect(122,196,34,20,C.white,.96,3) + '<rect x="122" y="196" width="34" height="20" rx="3" fill="none" stroke="'+C.mid+'" stroke-width="1.6"/>' +
     '<text x="139" y="210" text-anchor="middle" font-size="11" fill="'+C.main+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">夜市</text>';
@@ -1238,13 +1257,14 @@ function sceneWuhan(){
 function sceneXiamen(){
   var C = ART, out = circ(150,56,12,C.wash,1,C.mid,1.3) + cloud(240,52,.85,.7) + birds(272,76,1,.65);
   /* 日光岩（左巨岩 + 亭） */
-  out += path('M112 192 q-4 -52 26 -76 q16 -20 34 -8 q20 10 16 44 q10 22 2 40 Z', C.pale,.9,C.deep,1.5) +
-    path('M132 150 q14 -8 26 0 M126 172 q18 -8 36 0', "none", .7, C.mid, 1.4);
+  out += path('M114 192 L124 138 L142 112 L166 106 L184 128 L190 160 L186 192 Z', C.pale,.82,C.deep,1.5) +
+    path('M124 138 L150 146 L142 112 M150 146 L184 128 M132 168 L162 160 L186 168 M146 146 L146 192', "none", .75, C.mid, 1.4) +
+    path('M138 128 q10 -4 20 0', "none", .9, C.deep, 1.6);
   out += pavilion(152,116,40,1,30);
   /* 菽庄花园桥亭 + 小楼（右） */
   out += archBridge(212,190,76,18);
   out += pavilion(292,186,38,2,26);
-  out += house(216,168,42,34,13);
+  out += house(216,168,42,34,13) + path('M212 136 Q237 120 262 136 L256 140 Q237 129 218 140 Z', C.redSoft,.75);
   /* 三角梅藤蔓 */
   out += path('M196 196 q6 -34 24 -48', "none", .9, C.deep, 2);
   [[208,168],[220,154],[232,146],[200,182]].forEach(function(p){
@@ -1320,23 +1340,23 @@ function sceneLhasa(){
   /* 布达拉宫：红山台基 + 白宫红宫（青花分水）+ 金顶 */
   out += path('M128 198 L152 150 L272 150 L296 198 Z', C.mid,.5);
   out += path('M142 192 L158 138 L196 138 L192 192 Z', C.faint,.98,C.deep,1.4);   /* 白宫 */
-  out += path('M192 192 L196 118 L244 118 L248 192 Z', "#EBC4AE",.9,C.deep,1.4);    /* 红宫 */
+  out += path('M190 192 L197 116 L243 116 L250 192 Z', "#EBC4AE",.82,C.deep,1.4);    /* 红宫 */
   out += path('M244 192 L248 138 L272 138 L282 192 Z', C.wash,.98,C.deep,1.4);
-  [206,224].forEach(function(x){ out += roof(x,120,30,11,C.deep); });
+  [206,224].forEach(function(x){ out += roof(x,118,30,11,C.deep) + path('M'+(x-12)+' 112 h24', "none", .95, C.yellow, 3); });
   out += roof(220,104,36,12,C.deep) + rect(206,104,28,14,"#EBC4AE",.9);
   for (var r=0;r<4;r++) for (var i=0;i<3;i++){
-    out += rect(156+i*12,148+r*11,6,7,C.deep,.85);
-    out += rect(252+i*9,148+r*11,5,7,C.deep,.8);
+    out += rect(157+i*12,149+r*11,4.6,6,C.main,.72);
+    out += rect(253+i*9,149+r*11,4,6,C.main,.7);
   }
   for (var r2=0;r2<5;r2++) for (var j=0;j<3;j++) out += rect(204+j*13,128+r2*12,6.5,7.5,C.white,.92);
   out += path('M212 192 v-14 a8 9 0 0 1 16 0 v14 Z', C.deep,.95);
   /* 经幡串（分水五档） */
   function flags(x0,y0,x1,y1,n){
     var o = path('M'+x0+' '+y0+' Q'+((x0+x1)/2)+' '+(Math.max(y0,y1)+16)+' '+x1+' '+y1, "none", .9, C.deep, 1.3);
-    var cols = [C.deep,C.white,C.mid,C.pale,C.main];
+    var cols = [C.mid,C.white,C.redSoft,C.green,C.yellow];
     for (var i=0;i<n;i++){
       var t=(i+.5)/n, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*13;
-      o += path('M'+f(x-6)+' '+f(y)+' h12 l-6 11 Z', cols[i%5], .96, C.deep, .6);
+      o += path('M'+f(x-5)+' '+f(y)+' h10 l-5 9 Z', cols[i%5], .88, C.mid, .6);
     }
     return o;
   }
@@ -1350,24 +1370,24 @@ function sceneHohhot(){
   out += path('M96 188 Q160 150 232 172 Q286 152 322 176 L322 228 L96 228 Z', C.pale,.65) +
     path('M96 204 Q180 176 322 200 L322 228 L96 228 Z', C.mid,.42);
   /* 大召寺（左） */
-  out += rect(120,150,66,42,C.faint,.97) + '<rect x="120" y="150" width="66" height="42" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
-    roof(153,152,84,20,C.deep) + roof(153,128,56,15,C.main) +
+  out += rect(118,142,72,50,C.faint,.97) + '<rect x="118" y="142" width="72" height="50" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    roof(154,144,92,22,C.deep) + roof(154,118,62,17,C.main) + rect(146,96,16,12,C.faint,.97) + roof(154,98,30,11,C.deep) +
     path('M142 192 v-26 a11 12 0 0 1 22 0 v26 Z', C.wash,1,C.deep,1.4) +
     lattice(126,160,13,18,C.mid) + lattice(168,160,13,18,C.mid) + circ(153,112,3,C.main);
   /* 蒙古包（右前景） */
-  var gx = 262, gy = 202;
-  out += path('M'+(gx-40)+' '+gy+' a40 30 0 0 1 80 0 Z', C.white,.98,C.deep,1.5) +
+  var gx = 260, gy = 208;
+  out += path('M'+(gx-46)+' '+gy+' a46 36 0 0 1 92 0 Z', C.white,.98,C.deep,1.5) +
     path('M'+(gx-40)+' '+gy+' Q'+gx+' '+(gy-16)+' '+(gx+40)+' '+gy, "none", .8, C.mid, 1.3) +
     ell(gx,gy-30,9,4,C.main,.95) + line(gx,gy-34,gx,gy-42,C.deep,1.8) + circ(gx,gy-44,2,C.main) +
     rect(gx-9,gy-24,18,24,C.wash,1) + '<rect x="'+(gx-9)+'" y="'+(gy-24)+'" width="18" height="24" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
     circ(gx,gy-12,4,"none",.9,C.main,1.3);
   /* 羊群 + 勒勒车轮 */
-  [[150,210],[176,216],[206,208]].forEach(function(p){
+  [[148,204],[176,210],[204,202]].forEach(function(p){
     out += ell(p[0],p[1],10,6.5,C.white,.97,C.deep,1.1) + circ(p[0]+10,p[1]-3,3.4,C.deep,.9) +
       line(p[0]-5,p[1]+6,p[0]-5,p[1]+11,C.deep,1.4) + line(p[0]+5,p[1]+6,p[0]+5,p[1]+11,C.deep,1.4);
   });
-  out += circ(118,214,9,"none",.95,C.deep,1.8) + circ(118,214,2.4,C.main) +
-    line(118,205,118,223,C.deep,1.2) + line(109,214,127,214,C.deep,1.2);
+  out += cloud(226,84,.85,.7) + cloud(150,96,.7,.6);
+  for (var gi=0;gi<9;gi++) out += path('M'+(122+gi*22)+' 220 q2 -8 5 -11 M'+(126+gi*22)+' 220 q-1 -7 -4 -10', "none", .8, C.green, 1.6);
   return out;
 }
 function sceneHarbin(){
@@ -1404,7 +1424,10 @@ function sceneQingdao(){
   var C = ART, out = circ(148,54,12,C.wash,1,C.mid,1.3) + cloud(244,50,.85,.7) + birds(272,80,1.05,.7);
   /* 红瓦绿树老城（左山坡，青花深蓝瓦） */
   out += path('M96 196 Q150 138 214 168 L214 196 Z', C.pale,.55);
-  out += house(116,178,44,36,15) + house(158,162,40,32,14) + house(132,146,36,28,12);
+  out += house(116,178,44,36,15) + house(158,162,40,32,14) + house(132,146,36,28,12) +
+    path('M108 144 Q138 128 168 144 L160 149 Q138 138 116 149 Z', C.redSoft,.7) +
+    path('M152 132 Q178 118 204 132 L197 137 Q178 127 159 137 Z', C.redSoft,.65) +
+    path('M128 120 Q150 107 172 120 L165 125 Q150 116 135 125 Z', C.redSoft,.6);
   out += tree(206,186,.66,.9) + tree(112,196,.58,.88);
   /* 栈桥 + 回澜阁（右入海） */
   out += path('M196 196 L318 188 L318 196 L196 204 Z', C.wash,.97,C.deep,1.3);
@@ -1498,8 +1521,9 @@ function eggCluster(s){
         circ(172,215,2.6,C.deep) + circ(187,215,2.6,C.deep) + line(164,218,196,218,C.mid,1.4,.8);
       break;
     case "S30": /* 雨燕 / 糖葫芦 / 布鞋 */
-      g += path('M262 66 q14 -12 26 -12 q-6 8 -14 12 q10 1 16 6 q-14 3 -24 -2 q-8 6 -16 6 q6 -6 12 -10 Z', C.deep,.9) +
-        circ(272,62,1.6,C.white) +
+      g += path('M258 70 q16 -16 34 -18 q-10 10 -22 16 q14 0 24 6 q-16 4 -28 -2 l-6 8 l-2 -8 q-8 2 -14 6 q6 -5 14 -8 Z', C.deep,.92) +
+        circ(270,64,1.7,C.white) +
+        path('M244 84 q10 -9 22 -10 q-7 7 -15 10 q9 1 15 5 q-11 3 -19 -1 l-4 6 l-2 -6 q-6 1 -10 4 q5 -4 13 -8 Z', C.main,.85) +
         line(138,222,146,196,C.ochre,1.8) +
         [0,1,2,3].map(function(i){ return circ(145-i*1.6,200+i*6,3.6,C.redSoft,.95); }).join("") +
         path('M156 216 q12 -7 20 -2 q3 4 -3 6 l-15 1 q-5 -1 -2 -5 Z', C.mid,.9) +
@@ -1592,7 +1616,7 @@ function eggCluster(s){
     default:
       g = "";
   }
-  return g;
+  return '<g transform="translate(20 -20)">' + g + '</g>';
 }
 
 /* 青花斗彩海报：回纹边 + 书法题字 + 开光地标 + 缠枝莲 + 红印 */
@@ -1601,8 +1625,9 @@ function cityArtSVG(s, par){
   var m = CITY_META[s.id] || {};
   var uid = "ca" + (++artUid);
   var scene = (CITY_SCENES[s.motif] || sceneHuizhou)();
+  var nch = s.city.length, nfs = nch<=2?33:(nch===3?27:22), ndy = nch<=2?34:(nch===3?29:24);
   var nameChars = s.city.split("").map(function(ch,i){
-    return '<tspan x="46" dy="' + (i===0?0:34) + '">' + esc(ch) + '</tspan>';
+    return '<tspan x="46" dy="' + (i===0?0:ndy) + '">' + esc(ch) + '</tspan>';
   }).join("");
   var subChars = (m.sub || "").split("").map(function(ch,i){
     return '<tspan x="76" dy="' + (i===0?0:13.5) + '">' + esc(ch) + '</tspan>';
@@ -1625,11 +1650,11 @@ function cityArtSVG(s, par){
       rect(104,10,216,216,'url(#'+uid+'g)',.55) +
     '</g>' +
     archFrame() +
-    '<text x="46" y="62" text-anchor="middle" font-size="33" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,Noto Serif SC,serif" font-weight="700" letter-spacing="2">' + nameChars + '</text>' +
+    '<text x="46" y="' + (nch<=2?62:(nch===3?56:50)) + '" text-anchor="middle" font-size="' + nfs + '" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,Noto Serif SC,serif" font-weight="700" letter-spacing="2">' + nameChars + '</text>' +
     line(64,34,64,118,C.mid,1,.75) +
     '<text x="76" y="46" text-anchor="middle" font-size="10.5" fill="'+C.main+'" font-family="STKaiti,KaiTi,Songti SC,serif">' + subChars + '</text>' +
-    sealStamp(46, 206, s.city.charAt(0), 1) +
-    lotus(52, 168, .8, .95) + vine(24, 228, .72, false) +
+    sealStamp(46, 208, s.city.charAt(0), 1) +
+    lotus(54, 172, .72, .95) +
     fretBorder() +
     rect(0,0,360,240,'url(#'+uid+'g)',.5) +
   '</svg>';
@@ -1797,10 +1822,10 @@ function cardHTML(s){
   var isFav = state.favs.has(s.id);
   var second = s.layout === "dashboard" ? "stats" : "list";
   var stageArt = s.motif
-    ? '<div class="city-art" aria-hidden="true">' + cityArtSVG(s) + '</div>'
+    ? '<div class="city-art" aria-hidden="true">' + cityArtSVG(s, "xMidYMid meet") + '</div>'
     : '<div class="texture" style="color:' + s.colors[2] + '22"></div>';
   var duo = s.motif
-    ? '<div class="city-phone" aria-hidden="true">' + phoneMockup(s, "home", 104) + '</div>'
+    ? '<div class="city-phone" aria-hidden="true">' + phoneMockup(s, "home", 86) + '</div>'
     : '<div class="duo" aria-hidden="true">' +
         '<div class="back">' + phoneMockup(s, second, 118) + '</div>' +
         '<div class="front">' + phoneMockup(s, "home", 134) + '</div>' +
@@ -1810,7 +1835,7 @@ function cardHTML(s){
       stageArt +
       '<button type="button" class="stage-open" data-action="open" data-id="' + s.id + '" aria-label="查看 ' + esc(s.name) + ' 详情"></button>' +
       '<span class="no mono">' + noLabel(s) + '</span>' +
-      '<span class="mode-pill ' + s.mode + '">' + (s.mode === "dark" ? "深色" : "浅色") + '</span>' +
+      (s.motif ? '' : '<span class="mode-pill ' + s.mode + '">' + (s.mode === "dark" ? "深色" : "浅色") + '</span>') +
       '<button type="button" class="heart" data-action="fav" data-id="' + s.id + '" aria-pressed="' + isFav +
         '" aria-label="' + (isFav ? "取消收藏 " : "收藏 ") + esc(s.name) + '">' + heartSVG(isFav) + '</button>' +
       duo +
