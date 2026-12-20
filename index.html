@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="46 套原创 UI 风格，免费可用，含 18 套青花斗彩中国城市系列（地标开光插画，藏彩蛋）。挑一套，复制或下载设计规范，粘贴给 AI 就能照着生成页面。" />
+<link rel="icon" href="data:," />
+<title>UI 风格库 · 46 套原创风格，复制规范给 AI</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="UI风格库 · 46套原创风格，复制规范给AI">
+<meta property="og:description" content="挑一套，点复制给AI，整套配色字体组件规范直接粘贴生成页面。含18套青花斗彩中国城市系列。">
+<meta property="og:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UI风格库 · 46套原创风格，复制规范给AI">
+<meta name="twitter:description" content="挑一套，点复制给AI，整套设计规范直接粘贴生成页面。">
+<meta name="twitter:image" content="https://aaa1424754790.github.io/ui-style-library/og-cover.png">
+
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f6f6f4; --surface:#ffffff; --text:#141416; --dim:#6e6e76;
+    --border:#e5e5df; --accent:#141416; --on-accent:#ffffff;
+    --heart:#e63b5a;
+    --shadow-card:0 1px 2px rgba(20,20,30,.04),0 10px 30px rgba(20,20,30,.05);
+    --shadow-lift:0 2px 4px rgba(20,20,30,.05),0 18px 44px rgba(20,20,30,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px;-webkit-tap-highlight-color:transparent}
+  button:active{transform:scale(.97)}
+  @media (prefers-reduced-motion: reduce){ button:active{transform:none} *{transition:none!important} }
+  .wrap{max-width:76rem;margin:0 auto;padding:0 1rem 6rem}
+  @media (min-width:640px){.wrap{padding:0 1.5rem 6rem}}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif}
+
+  /* ── 头部 ── */
+  header{padding:2.25rem 0 1.5rem}
+  .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem}
+  h1{font-size:2rem;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.02em}
+  @media (min-width:640px){h1{font-size:2.75rem}}
+  h1 .hl{box-shadow:inset 0 -.32em 0 #ffe45e}
+  .lede{margin:.75rem 0 0;max-width:37rem;font-size:.9375rem;line-height:1.75;color:var(--dim)}
+  .lede strong{color:var(--text)}
+  .head-side{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+  @media (min-width:900px){.head-side{align-items:flex-end}}
+  .stats{display:flex;gap:1.75rem}
+  .stats div{text-align:left}
+  @media (min-width:900px){.stats div{text-align:right}}
+  .stats b{display:block;font-size:1.625rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .stats span{font-size:.75rem;color:var(--dim)}
+  .head-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+  .btn-primary{
+    background:var(--accent);color:var(--on-accent);border-radius:999px;
+    padding:.65rem 1.25rem;font-size:.875rem;font-weight:700;box-shadow:0 6px 18px rgba(20,20,30,.16);
+  }
+  .btn-ghost{
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;
+    padding:.65rem 1.1rem;font-size:.875rem;font-weight:600;box-shadow:0 1px 4px rgba(20,20,30,.05);
+  }
+  .steps{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.25rem;font-size:.8125rem;color:var(--dim)}
+  .steps b{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;
+    background:var(--accent);color:var(--on-accent);font-size:.7rem;margin-right:.4rem;vertical-align:-.3rem}
+
+  /* ── 精选大卡 ── */
+  .featured{margin-top:.5rem}
+  .featured[hidden]{display:none}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:1rem 0 .875rem}
+  .sec-head h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+  .sec-head .sub{font-size:.8125rem;color:var(--dim)}
+  .feat-tabs{display:flex;flex-wrap:wrap;gap:.375rem;margin-left:auto}
+  .feat-tab{
+    display:flex;align-items:center;gap:.45rem;border-radius:999px;padding:.42rem .85rem;
+    background:var(--surface);border:1px solid var(--border);font-size:.8125rem;font-weight:600;color:var(--dim);
+  }
+  .feat-tab i{width:.65rem;height:.65rem;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.12)}
+  .feat-tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .feat-card{
+    display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:1.75rem;
+    border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-card);
+  }
+  @media (min-width:900px){.feat-card{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+  .feat-info{padding:1.5rem;display:flex;flex-direction:column;gap:.875rem;order:2}
+  @media (min-width:900px){.feat-info{padding:2.25rem;order:1;justify-content:center}}
+  .feat-info .name{font-size:2rem;font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:0}
+  @media (min-width:900px){.feat-info .name{font-size:2.5rem}}
+  .feat-info .tag{font-size:1.0625rem;font-weight:600;margin:-.375rem 0 0}
+  .feat-info .vibe{font-size:.875rem;line-height:1.75;color:var(--dim);margin:0}
+  .feat-stage{
+    position:relative;overflow:hidden;order:1;min-height:26rem;
+    display:flex;align-items:flex-end;justify-content:center;gap:1.25rem;padding:2rem 1rem 0;
+  }
+  @media (min-width:900px){.feat-stage{order:2;min-height:30rem;padding-top:2.75rem}}
+  .texture{position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(currentColor 1.1px,transparent 1.1px);background-size:18px 18px;opacity:.5}
+  .watermark{position:absolute;right:.5rem;top:.25rem;font-size:6.5rem;font-weight:900;line-height:1;
+    opacity:.09;pointer-events:none;user-select:none;letter-spacing:-.04em}
+  .feat-phone{position:relative;z-index:2;flex-shrink:0;transform:translateY(2.25rem)}
+  @media (min-width:900px){.feat-phone{transform:translateY(3rem)}}
+  .thumb-rail{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,auto);gap:.625rem;padding-bottom:1.25rem;flex-shrink:0}
+  .thumb-phone{display:block;width:44px;height:91px;overflow:hidden;flex-shrink:0}
+  .thumb-phone>div{transform:scale(.3333);transform-origin:top left}
+  @media (max-width:560px){.thumb-rail{display:none}}
+  .thumb{
+    display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.45rem .45rem .35rem;
+    border-radius:1rem;background:rgba(255,255,255,.55);border:1px solid rgba(20,20,30,.08);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font-size:.6875rem;font-weight:700;color:#3a3a40;opacity:.75;transition:opacity .15s,box-shadow .15s;
+  }
+  .thumb[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--accent);background:rgba(255,255,255,.9)}
+  .thumb:hover{opacity:1}
+  .screen-switch{display:flex;gap:.375rem;justify-content:center;padding:.75rem 1rem 0}
+  @media (min-width:561px){.screen-switch{display:none}}
+  .screen-switch button{
+    border-radius:999px;padding:.35rem .9rem;font-size:.8125rem;font-weight:600;
+    background:var(--surface);border:1px solid var(--border);color:var(--dim);
+  }
+  .screen-switch button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+  /* 通用元信息 / 色板条 / 动作 */
+  .meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .sid{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--dim)}
+  .badge{border-radius:999px;padding:.18rem .55rem;font-size:.6875rem;font-weight:700}
+  .badge.dark{background:#141416;color:#fff}
+  .badge.light{background:var(--bg);color:var(--dim);border:1px solid var(--border)}
+  .cat{font-size:.75rem;font-weight:600;color:var(--dim)}
+  .palette-strip{display:flex;gap:3px}
+  .palette-strip button{flex:1;height:2rem;padding:0;border-radius:.5rem;border:1px solid rgba(0,0,0,.08);min-height:0}
+  .palette-strip.tall button{height:2.75rem;border-radius:.625rem}
+  .palette-hex{display:flex;gap:3px;margin-top:.35rem}
+  .palette-hex span{flex:1;text-align:center;font-size:.625rem;color:var(--dim);white-space:nowrap}
+  .scenes{display:flex;flex-wrap:wrap;gap:.375rem}
+  .scenes span{border-radius:999px;background:var(--bg);border:1px solid var(--border);padding:.3rem .75rem;font-size:.8125rem;font-weight:500}
+  .actions{display:flex;gap:.5rem;align-items:center}
+  .actions .copy{flex:1;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.8rem 0;font-size:.9375rem;font-weight:700;box-shadow:0 6px 18px rgba(20,20,30,.16)}
+  .actions .view{border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:.8rem 1.35rem;font-size:.9375rem;font-weight:700}
+  .heart-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--dim);flex-shrink:0}
+
+  /* ── 工具栏 ── */
+  .toolbar{
+    position:sticky;top:0;z-index:20;margin:1.75rem -1rem 0;padding:.75rem 1rem;
+    background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  @media (min-width:640px){.toolbar{margin:1.75rem -1.5rem 0;padding:.75rem 1.5rem}}
+  .tool-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .search{position:relative;flex:1 1 11rem;max-width:20rem}
+  .search span{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+  .search input{
+    width:100%;min-height:44px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);padding:.5rem .75rem .5rem 2.3rem;
+    font-size:.875rem;outline:none;font-family:inherit;box-shadow:0 1px 4px rgba(20,20,30,.04);
+  }
+  .search input::placeholder{color:var(--dim)}
+  .search input:focus{border-color:#b9b9b0}
+  .segmented{display:flex;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:.25rem}
+  .segmented button{border-radius:999px;padding:.3rem .95rem;font-size:.875rem;font-weight:600;color:var(--dim);min-height:36px}
+  .segmented button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .fav-toggle{
+    display:flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);color:var(--dim);padding:.5rem .95rem;font-size:.875rem;font-weight:600;
+  }
+  .fav-toggle[aria-pressed="true"]{border-color:var(--heart);background:color-mix(in srgb,var(--heart) 9%,transparent);color:var(--heart)}
+  .chips{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.625rem}
+  .chip{
+    border-radius:999px;padding:.42rem .85rem;font-size:.8125rem;font-weight:600;min-height:36px;
+    background:var(--surface);color:var(--dim);border:1px solid var(--border);
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .chip .n{font-size:.6875rem;opacity:.65;margin-left:.2rem;font-weight:700}
+  .count{padding:.875rem 0 .25rem;font-size:.8125rem;color:var(--dim);margin:0}
+
+  /* ── 卡片墙 ── */
+  .grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:.75rem}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    overflow:hidden;border-radius:1.5rem;border:1px solid var(--border);background:var(--surface);
+    box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;
+  }
+  @media (hover:hover){.card:hover{box-shadow:var(--shadow-lift);transform:translateY(-3px)}}
+  .stage{position:relative;height:19.5rem;overflow:hidden}
+  .stage-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0}
+  .stage .no{
+    position:absolute;left:.875rem;top:.875rem;z-index:3;border-radius:999px;
+    background:rgba(255,255,255,.88);color:#141416;padding:.28rem .65rem;
+    font-size:.6875rem;font-weight:800;letter-spacing:.06em;backdrop-filter:blur(4px);
+  }
+  .stage .mode-pill{
+    position:absolute;left:.875rem;top:2.6rem;z-index:3;border-radius:999px;
+    padding:.22rem .6rem;font-size:.6875rem;font-weight:700;
+  }
+  .mode-pill.dark{background:#141416;color:#fff}
+  .mode-pill.light{background:rgba(255,255,255,.88);color:#55555c;border:1px solid rgba(20,20,30,.08)}
+  .stage .heart{
+    position:absolute;right:.75rem;top:.75rem;z-index:3;display:grid;place-items:center;
+    width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:#55555c;
+    box-shadow:0 2px 10px rgba(20,20,30,.12);
+  }
+  .duo{position:absolute;inset:0;pointer-events:none}
+  .duo .front{position:absolute;left:13%;bottom:-4.6rem;z-index:2;transform:rotate(-2deg)}
+  .duo .back{position:absolute;right:9%;bottom:-5.6rem;z-index:1;transform:rotate(3deg)}
+  .card-body{padding:1.1rem 1.15rem 1.2rem}
+  .title-btn{display:block;text-align:left;padding:0;min-height:0;width:100%}
+  .title-btn .name{display:block;font-size:1.25rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .title-btn .tag{display:block;margin-top:.2rem;font-size:.875rem;color:var(--dim)}
+  .card .palette-strip{margin-top:.9rem}
+  .card .actions{margin-top:.95rem}
+  .card .actions .copy{padding:.7rem 0;font-size:.875rem}
+  .card .actions .view{padding:.7rem 1.2rem;font-size:.875rem}
+
+  .empty{
+    border:1px dashed var(--border);border-radius:1.5rem;background:var(--surface);
+    padding:4rem 1.5rem;text-align:center;margin-top:.75rem;
+  }
+  .empty h2{font-size:1.25rem;margin:0}
+  .empty p{margin:.5rem auto 0;max-width:22rem;font-size:.875rem;color:var(--dim);line-height:1.7}
+  .empty button{margin-top:1.25rem}
+
+  footer{padding-top:3rem;text-align:center;font-size:.75rem;line-height:1.8;color:var(--dim)}
+  footer .dl-all{margin-bottom:.75rem}
+
+  /* ── 详情弹层（黑底） ── */
+  .overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+  .overlay[hidden]{display:none}
+  .scrim{position:absolute;inset:0;background:rgba(8,8,10,.62);backdrop-filter:blur(3px);border-radius:0;padding:0}
+  .sheet{
+    position:relative;display:flex;flex-direction:column;width:100%;max-width:58rem;max-height:94dvh;
+    overflow:hidden;border-radius:1.75rem 1.75rem 0 0;background:#0d0d0f;color:#f4f4f2;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  @media (min-width:640px){.overlay{align-items:center;padding:1rem}.sheet{border-radius:1.75rem}}
+  .sheet-head{display:flex;align-items:flex-start;gap:.75rem;padding:1.5rem 1.5rem 1rem}
+  .sheet-head .grow{flex:1;min-width:0}
+  .sheet-head .sid{color:#9a9aa2}
+  .sheet-head .badge.light{background:#1d1d20;color:#c9c9cf;border-color:#2c2c30}
+  .sheet-head h2{margin:.5rem 0 0;font-size:1.875rem;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .sheet-head .tag{margin:.3rem 0 0;font-size:.9375rem;color:#a7a7ae}
+  .icon-btn{
+    display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:50%;
+    border:1px solid #2c2c30;background:#17171a;color:#c9c9cf;font-size:1rem;line-height:1;
+  }
+  .sheet-body{overflow-y:auto;padding:0 1.5rem 1.75rem;-webkit-overflow-scrolling:touch}
+  .screens{
+    position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;
+    border-radius:1.5rem;padding:1.75rem 1rem 1.25rem;overflow:hidden;
+  }
+  @media (min-width:760px){.screens{grid-template-columns:repeat(4,1fr)}}
+  .screens figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.625rem;position:relative;z-index:1}
+  .screens figcaption{font-size:.75rem;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .sheet h3{margin:1.75rem 0 0;font-size:.9375rem;font-weight:800}
+  .sheet .palette-strip{margin-top:.75rem}
+  .sheet .palette-strip button{height:3.5rem;border-radius:.75rem;border-color:rgba(255,255,255,.14)}
+  .sheet .palette-hex span{color:#9a9aa2;font-size:.6875rem}
+  .sheet .scenes{margin-top:.75rem}
+  .sheet .scenes span{background:#1a1a1d;border-color:#2c2c30;color:#e6e6e2}
+  dl.spec{margin:.875rem 0 0;display:flex;flex-direction:column;gap:.75rem;font-size:.875rem;line-height:1.75}
+  dl.spec>div{display:flex;gap:1rem}
+  dl.spec dt{width:5.5rem;flex-shrink:0;font-weight:700;color:#9a9aa2}
+  dl.spec dd{margin:0;min-width:0;color:#ececea}
+  pre.prompt{
+    margin:.875rem 0 0;max-height:17rem;overflow-y:auto;white-space:pre-wrap;word-break:break-word;
+    border-radius:1rem;background:#161619;border:1px solid #26262a;padding:1.1rem;
+    font-size:.75rem;line-height:1.75;color:#d8d8d2;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  .sheet-foot{
+    display:flex;gap:.625rem;background:#f4f4f1;
+    padding:.875rem 1.25rem calc(.875rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .sheet-foot .copy{flex:1;border-radius:999px;background:#0d0d0f;color:#fff;padding:.9rem 0;font-size:.9375rem;font-weight:800}
+  .sheet-foot .dl{border-radius:999px;border:1px solid #d8d8d2;background:#fff;color:#141416;padding:.9rem 1.25rem;font-size:.9375rem;font-weight:700}
+  .sheet-foot .back{border-radius:999px;border:1px solid #d8d8d2;background:#fff;color:#141416;padding:.9rem 1.25rem;font-size:.9375rem;font-weight:700}
+  @media (max-width:480px){.sheet-foot .back{display:none}}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:50;
+    bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#141416;color:#fff;border-radius:999px;padding:.65rem 1.1rem;
+    font-size:.875rem;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.3);
+    max-width:calc(100vw - 2rem);text-align:center;
+  }
+  .toast[hidden]{display:none}
+  /* ── 青花城市 ── */
+  .school-line{display:flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:700;color:#1d4e9e;line-height:1.5}
+  .seal-dot{display:grid;place-items:center;width:1.15rem;height:1.15rem;flex-shrink:0;border-radius:.28rem;
+    background:#b03a2e;color:#fff7ec;font-size:.72rem;font-weight:700;font-family:"STKaiti","KaiTi","Songti SC",serif;transform:rotate(-3deg)}
+  .card .school-line{margin-top:.55rem}
+  .feat-info .school-line{font-size:.8125rem}
+  .city-stage{height:16.75rem;background:#f8f4ea}
+  .city-art{position:absolute;inset:0}
+  .city-art svg{width:100%;height:100%;display:block}
+  .city-phone{position:absolute;right:.9rem;bottom:-3.4rem;z-index:2;transform:rotate(2deg);pointer-events:none}
+  .feat-art{position:absolute;inset:0;background:#faf6ee}
+  .feat-art svg{width:100%;height:100%;display:block}
+  .detail-art{border-radius:1.25rem;overflow:hidden;border:1px solid #2c2c30;margin-bottom:1rem;background:#f8f4ea;aspect-ratio:3/2}
+  .detail-art svg{width:100%;height:100%;display:block}
+  .screens.city figcaption{color:#12315e;text-shadow:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="head-row">
+      <div>
+        <h1>先挑风格，再让 AI 生成<br>去<span class="hl">模板味</span>，从选长相开始</h1>
+        <p class="lede"><strong>46 套原创 UI 风格，免费可用</strong>，覆盖极简现代、杂志排版、暗黑仪表、趣味插画、复古拟物、大胆撞色，新增<strong>中国城市系列 18 套</strong>——18 座城统一<strong>青花斗彩</strong>：东方明珠、故宫角楼、布达拉宫等地标以钴蓝淡描绘进缠枝莲开光，白瓷底、本地淡彩、小红印章，每套还藏了彩蛋。挑一套，复制或下载设计规范，粘贴给任意 AI，就能照着做出有明确长相的页面。</p>
+      </div>
+      <div class="head-side">
+        <div class="stats" aria-label="风格库概况">
+          <div><b class="mono">46</b><span>套原创风格</span></div>
+          <div><b class="mono">7</b><span>种气质分类</span></div>
+          <div><b class="mono">230</b><span>个色值</span></div>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn-primary" id="download-all" aria-label="下载全部 46 套设计规范">↓ 下载全部 46 套规范</button>
+          <button type="button" class="btn-ghost" id="random" aria-label="随机来一套风格">⤨ 随机来一套</button>
+        </div>
+      </div>
+    </div>
+    <div class="steps" aria-label="使用方法">
+      <span><b>1</b>挑一套喜欢的风格</span>
+      <span><b>2</b>点「复制给 AI」或下载规范</span>
+      <span><b>3</b>粘贴进你的需求，让 AI 照着做</span>
+    </div>
+  </header>
+
+  <section class="featured" id="featured" aria-label="精选风格"></section>
+
+  <div class="toolbar">
+    <div class="tool-row">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" aria-label="搜索风格名称或色值" placeholder="搜名称 / 城市 / HEX，如 上海" autocomplete="off" />
+      </label>
+      <div class="segmented" role="group" aria-label="浅色深色筛选" id="mode-group">
+        <button type="button" data-mode="all" aria-pressed="true">全部</button>
+        <button type="button" data-mode="light" aria-pressed="false">浅色</button>
+        <button type="button" data-mode="dark" aria-pressed="false">深色</button>
+      </div>
+      <button type="button" class="fav-toggle" id="fav-toggle" aria-pressed="false"></button>
+    </div>
+    <div class="chips" role="group" aria-label="分类筛选，可多选" id="chips"></div>
+  </div>
+
+  <p class="count" role="status" id="count"></p>
+  <div id="results"></div>
+
+  <footer>
+    <button type="button" class="btn-ghost dl-all" id="download-all-2" aria-label="下载全部 46 套设计规范">↓ 下载全部 46 套规范（.md）</button>
+    <div>用法：做新页面前先来挑一套 → 复制给 AI → 把规范粘贴进需求里，页面就有了明确的长相。</div>
+    <div>每套规范包含气质、5 色色板、字体、间距圆角、组件与禁忌，可直接用于个人与商业项目。</div>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <button type="button" class="scrim" id="scrim" aria-label="关闭详情"></button>
+  <div class="sheet" role="dialog" aria-modal="true" id="sheet" aria-label="风格详情"></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+var DATA = {"styles":[{"id":"S01","name":"Quiet Grid","tagline":"留白克制，信息自己排队","category":"极简现代","mode":"light","colors":["#F6F6F4","#FFFFFF","#1C1C1E","#2E6B57","#D9A441"],"scenarios":["工具类空间","清单与记录","个人主页"],"vibe":"安静、克制、秩序感，像一间收拾干净的工作室","font":"sans","fontSpec":"无衬线系统字体（PingFang SC / system-ui），标题 600 字重，正文 400，字距略收紧","radius":12,"border":"hairline","shadow":"none","layout":"list","spacing":"页面边距 20px，卡片内距 16px，区块间距 24px，靠留白分组而不是边框","components":"白卡 + 1px 浅灰描边、无投影；主按钮墨绿实心胶囊；次要信息用灰字小字；分割线只用在列表行之间","taboos":"不用渐变、不用彩色投影、不用大圆角气泡；一屏最多出现一次点缀色"},{"id":"S02","name":"Paper Mono","tagline":"黑白纸面，一点电蓝点题","category":"极简现代","mode":"light","colors":["#FFFFFF","#F2F2F0","#111111","#111111","#0066FF"],"scenarios":["笔记与文档","开发者工具","极简博客"],"vibe":"黑白分明、理性、带一点印刷品的干脆","font":"mono","fontSpec":"等宽字体做数字与标签（ui-monospace），正文无衬线；标题全大写小字距拉开","radius":4,"border":"hairline","shadow":"none","layout":"list","spacing":"紧凑但透气：行高 1.6，列表行距 12px，页面边距 16px","components":"无卡片感，用横线和留白切分；链接与选中态用唯一电蓝；按钮黑底白字小圆角","taboos":"除电蓝外不引入第二个彩色；不用投影和圆角胶囊；不用图标填充色块"},{"id":"S03","name":"Soft Clay","tagline":"陶土与鼠尾草，温柔不甜腻","category":"极简现代","mode":"light","colors":["#F3EFE9","#FFFBF5","#3B332A","#B56545","#7A8B6F"],"scenarios":["生活记录","习惯打卡","食谱与家居"],"vibe":"手作感、温暖、慢节奏，像陶器和亚麻布","font":"rounded","fontSpec":"圆润无衬线（PingFang SC 中等字重），标题可带一点衬线点缀","radius":20,"border":"none","shadow":"soft","layout":"grid","spacing":"宽松：卡片内距 18px，间距 14px，页面边距 18px","components":"大圆角奶油卡 + 极淡暖色投影；陶土色主按钮全圆角；标签用鼠尾草浅底","taboos":"不用纯黑文字、不用冷蓝灰；不用锐利直角和硬投影"},{"id":"S04","name":"Arctic Line","tagline":"北欧冷光，细线条的秩序","category":"极简现代","mode":"light","colors":["#EEF3F6","#FFFFFF","#102A43","#0E7C86","#E8A33D"],"scenarios":["天气与出行","健康数据","效率工具"],"vibe":"清冷、专业、呼吸感强，像北欧冬天的光","font":"sans","fontSpec":"无衬线，数字用 tabular 等宽对齐；标题深海军蓝 600 字重","radius":14,"border":"hairline","shadow":"soft","layout":"dashboard","spacing":"页面边距 16px，卡片内距 16px，数据区用细线网格对齐","components":"白卡 + 冷灰细描边 + 几乎看不见的投影；青色只给关键数据与主操作；图表用细线不用粗柱","taboos":"不用暖色大面积铺底；不用粗边框和浓投影；点缀橙一屏不超过两处"},{"id":"S05","name":"Midnight Minimal","tagline":"深夜的极简，只留必要的高光","category":"极简现代","mode":"dark","colors":["#101114","#1A1C20","#F2F2F0","#8AB4FF","#FFCC66"],"scenarios":["夜间阅读","音乐与播客","专注工具"],"vibe":"沉静、高级、少即是多，适合睡前打开的页面","font":"sans","fontSpec":"无衬线，标题 500 字重不加粗到底；次要文字 55% 不透明度","radius":16,"border":"hairline","shadow":"none","layout":"list","spacing":"大留白：区块间距 28px，页面边距 20px，一屏信息不超过三组","components":"深灰卡 + 8% 白描边；主操作用雾蓝文字或细描边按钮，不用实心大色块；暖黄只给星标/提醒","taboos":"不用纯黑底配纯白字的高对比刺眼组合；不用霓虹发光；不用多彩图标"},{"id":"S06","name":"Serif Weekly","tagline":"周刊的版面，衬线的体面","category":"杂志排版","mode":"light","colors":["#FAF7F0","#FFFFFF","#1A1714","#A63D2A","#2E4A62"],"scenarios":["读书与影评","专栏文章","文化类空间"],"vibe":"编辑部气质、耐读、有观点，像一份认真排版的周刊","font":"serif","fontSpec":"标题衬线（Songti SC / Noto Serif SC），正文无衬线 15-16px 行高 1.8；眉题小字全大写加字距","radius":2,"border":"hairline","shadow":"none","layout":"editorial","spacing":"报头下加双线；正文栏宽克制，段距 14px，图注小字灰色","components":"无卡片，用横线与栏线切分；砖红只给眉题、序号和关键链接；引用块左侧竖线","taboos":"不用圆角卡片堆叠；不用彩色按钮；标题不用无衬线加粗充数"},{"id":"S07","name":"Swiss Column","tagline":"瑞士网格，红黑白的纪律","category":"杂志排版","mode":"light","colors":["#FFFFFF","#F4F4F4","#0A0A0A","#E30613","#0047AB"],"scenarios":["作品集","展览与活动","品牌页"],"vibe":"国际主义排版：网格、左对齐、毫不含糊","font":"sans","fontSpec":"Helvetica 式无衬线，标题大字号紧字距左对齐；编号与页脚用等宽小字","radius":0,"border":"hard","shadow":"none","layout":"editorial","spacing":"严格网格：边距 16px，栏距固定，所有元素左边缘对齐","components":"直角、粗黑横线、红色色块做视觉锚点；按钮直角黑底白字；图片满栏出血","taboos":"不用圆角、不用居中排版、不用投影；红色不做大面积背景只做锚点"},{"id":"S08","name":"Kyoto Journal","tagline":"和纸的呼吸，纵向的留白","category":"杂志排版","mode":"light","colors":["#F7F3EA","#FFFDF7","#2B2620","#8C5A3B","#5B7553"],"scenarios":["旅行手记","茶与器物","慢生活博客"],"vibe":"侘寂、安静、留白即内容，像京都小店的菜单","font":"serif","fontSpec":"衬线标题字距拉开（0.08em），正文 15px 行高 2.0；日期与注脚竖排点缀","radius":3,"border":"hairline","shadow":"none","layout":"editorial","spacing":"超大留白：区块间距 40px，页面边距 24px，一屏只讲一件事","components":"几乎无卡片；细线、印章式小方块（主色）做标记；图片小幅居中四周留白","taboos":"不用高饱和色；不用密集列表；不用按钮胶囊和投影"},{"id":"S09","name":"Night Edition","tagline":"夜版报纸，金箔的克制","category":"杂志排版","mode":"dark","colors":["#141210","#1E1B17","#F0E6D6","#C9A227","#8C3B2E"],"scenarios":["深度阅读","影评与乐评","会员专栏"],"vibe":"深夜编辑部、贵气但不张扬，像精装书的内页","font":"serif","fontSpec":"衬线标题 + 无衬线正文；眉题金色小字全大写加字距","radius":2,"border":"hairline","shadow":"none","layout":"editorial","spacing":"报头居中加细线；正文行高 1.9，段距 16px","components":"深棕黑底、米白字；金色只给线条、序号、眉题；卡片用 10% 米白描边无填充差","taboos":"金色不用作大面积填充；不用冷色；不用圆角气泡和发光效果"},{"id":"S10","name":"Brutal Press","tagline":"油印小报，粗野但有态度","category":"杂志排版","mode":"light","colors":["#F2EFE6","#FFFFFF","#000000","#FF3D00","#0038FF"],"scenarios":["独立刊物","活动海报页","观点型博客"],"vibe":"地下小报、直言不讳、排版本身就是态度","font":"mono","fontSpec":"标题粗黑无衬线全大写，正文等宽字体；字号对比拉到极端","radius":0,"border":"hard","shadow":"hard","layout":"poster","spacing":"故意不均匀：大标题贴边，小字挤在角落，留白只留给标题","components":"2px 黑边框 + 硬投影偏移 4px；橙红与钴蓝色块对撞；按钮黑边白底硬投影","taboos":"不用圆角、不用柔和投影、不用灰色过渡；不要排得太整齐"},{"id":"S11","name":"Cockpit Pro","tagline":"驾驶舱仪表，一眼读完状态","category":"暗黑仪表","mode":"dark","colors":["#0B0F14","#131A22","#E6EDF3","#00C2A8","#FFB224"],"scenarios":["账号与数据监控","运维面板","财务看板"],"vibe":"专业、冷静、信息密度高，像飞行仪表","font":"mono","fontSpec":"数字与状态等宽字体，标签 11px 全大写灰字；标题无衬线 600","radius":10,"border":"hairline","shadow":"none","layout":"dashboard","spacing":"紧凑网格：卡片间距 10px，内距 14px，页面边距 14px","components":"深蓝灰卡 + 细描边；青绿=正常、琥珀=警告、红=异常的状态色纪律；大数字 + 小标签成对出现","taboos":"状态色不挪作装饰；不用大圆角和彩色渐变；不用低对比灰字放关键数据"},{"id":"S12","name":"Terminal Green","tagline":"终端绿光，极客的浪漫","category":"暗黑仪表","mode":"dark","colors":["#050807","#0D1410","#C8F7C5","#00E676","#00B0FF"],"scenarios":["日志与脚本","开发者空间","自动化状态页"],"vibe":"命令行美学、复古未来、只给懂的人看","font":"mono","fontSpec":"全站等宽字体；前缀符号（> $ #）做结构标记；行高 1.7","radius":4,"border":"hairline","shadow":"none","layout":"list","spacing":"终端式：左边距对齐，行距均匀，区块用虚线或注释行分隔","components":"近黑绿底、荧光绿字；选中行反白；按钮是 [ 方括号 ] 式文字按钮；光标闪烁做点缀","taboos":"不用圆角卡片和投影；不用无衬线标题；蓝色只给链接"},{"id":"S13","name":"Violet Ops","tagline":"紫夜机房，冷静的霓虹","category":"暗黑仪表","mode":"dark","colors":["#12101E","#1C1930","#ECE9FF","#7C5CFF","#00D4FF"],"scenarios":["AI 工具面板","订阅与用量","游戏数据"],"vibe":"深紫夜空 + 一点霓虹，科技感但不廉价","font":"sans","fontSpec":"无衬线，数字等宽对齐；标题 600 字重带轻微字距","radius":14,"border":"hairline","shadow":"soft","layout":"dashboard","spacing":"卡片间距 12px，内距 16px，页面边距 16px","components":"深紫卡 + 紫色细描边；主按钮紫色实心；图表用紫→青的细线（唯一允许的渐变）；发光只给选中态","taboos":"不用大面积霓虹发光；不用粉色；背景不用纯黑要用深紫"},{"id":"S14","name":"Amber Control","tagline":"琥珀警戒灯，老派控制室","category":"暗黑仪表","mode":"dark","colors":["#16110B","#221A10","#F5E9D3","#FF9F1C","#FF3D5A"],"scenarios":["设备状态","倒计时与提醒","工业风工具"],"vibe":"老式控制室、暖黑底、琥珀灯光的紧张感","font":"mono","fontSpec":"等宽数字大字号，标签全大写小字；标题无衬线粗体","radius":6,"border":"hard","shadow":"none","layout":"dashboard","spacing":"模块化格栅：间距 10px，模块内距 14px，边框即结构","components":"暖黑模块 + 1px 琥珀暗边；状态灯圆点（绿/琥珀/红）；开关做成拨杆感；红色只给危险","taboos":"不用冷色；不用圆角胶囊；琥珀不做正文色只做信号与标题"},{"id":"S15","name":"Slate Metrics","tagline":"石板灰蓝，数据自己说话","category":"暗黑仪表","mode":"dark","colors":["#0F141A","#18212B","#E8EEF4","#4DA3FF","#7EE787"],"scenarios":["增长数据","健康指标","投资组合"],"vibe":"GitHub 式深色、务实、可信，适合天天看的数据页","font":"sans","fontSpec":"无衬线 + 等宽数字；小标签灰字 12px，关键数字 28px 以上","radius":12,"border":"hairline","shadow":"none","layout":"dashboard","spacing":"卡片间距 12px，内距 16px；图表区留足高度","components":"石板卡 + 细描边；蓝=主线、绿=正增长、红=负增长；表格行 hover 微亮；筛选器用分段控件","taboos":"不用装饰性渐变和发光；涨跌色不反用；不用大标题占数据空间"},{"id":"S16","name":"Candy Pop","tagline":"糖果色块，快乐不幼稚","category":"趣味插画","mode":"light","colors":["#FFF6EC","#FFFFFF","#33272A","#FF5D8F","#00B4A2"],"scenarios":["收藏与图鉴","打卡与成就","轻社交空间"],"vibe":"明快、甜而不腻，像一盒水果糖","font":"rounded","fontSpec":"圆体感无衬线，标题 700 字重；数字圆润大字号","radius":22,"border":"none","shadow":"soft","layout":"playful","spacing":"卡片间距 14px，内距 18px；元素之间留足呼吸","components":"大圆角白卡 + 粉色柔投影；主按钮粉色全圆角；徽章与标签用薄荷绿浅底；插画用扁平色块","taboos":"不用灰色大面积；不用细线条图标；粉绿之外不加第三个高饱和色"},{"id":"S17","name":"Doodle Day","tagline":"手账涂鸦，黑边加一抹黄","category":"趣味插画","mode":"light","colors":["#FFFDF5","#FFFFFF","#222222","#FFCC00","#4D96FF"],"scenarios":["手账与日记","学习计划","创意收集"],"vibe":"笔记本涂鸦、随手画、亲切有生活气","font":"rounded","fontSpec":"手写感标题（可用圆体加粗代替），正文无衬线；重点词用黄色荧光笔底纹","radius":14,"border":"hard","shadow":"hard","layout":"playful","spacing":"略不规则：卡片可微旋转 0.5deg，间距 14px","components":"2px 黑边 + 硬投影；黄色高亮块标重点；贴纸式标签带黑边；虚线做手账分隔","taboos":"不用柔和投影和灰边框；不用渐变；蓝色只做小面积点缀"},{"id":"S18","name":"Berry Sorbet","tagline":"莓果夜色，甜酷的暗场","category":"趣味插画","mode":"dark","colors":["#241423","#331B33","#FFEFF7","#FF6FB5","#7DE3C3"],"scenarios":["追星与应援","游戏收藏","夜间娱乐空间"],"vibe":"深莓底 + 粉薄荷，像夜里的冰淇淋店","font":"rounded","fontSpec":"圆润无衬线，标题 700；英文点缀全大写小字","radius":20,"border":"none","shadow":"soft","layout":"playful","spacing":"卡片间距 14px，内距 18px","components":"深紫卡 + 粉色微光投影；主按钮粉色全圆角；薄荷绿给成功/收集状态；星星圆点做装饰","taboos":"不用冷灰；不用锐角；粉色不做正文色"},{"id":"S19","name":"Forest Friends","tagline":"森林小屋，绿意和木色","category":"趣味插画","mode":"light","colors":["#EFF6EC","#FFFFFF","#23402E","#4E9B47","#F2A93B"],"scenarios":["亲子与宠物","园艺与自然","户外记录"],"vibe":"绘本感、治愈、像走进一片小森林","font":"rounded","fontSpec":"圆体标题 + 无衬线正文；行高宽松 1.8","radius":18,"border":"none","shadow":"soft","layout":"grid","spacing":"卡片间距 14px，内距 18px，页面边距 18px","components":"白卡 + 绿色柔投影；叶形/圆形徽章；主按钮叶绿全圆角；橙黄只给奖励与提醒","taboos":"不用高饱和荧光色；不用黑边硬投影；不用密集表格"},{"id":"S20","name":"Retro Console","tagline":"掌机绿屏，像素的乡愁","category":"复古拟物","mode":"light","colors":["#C4CFA1","#E0E8C0","#1F2A1F","#306850","#8BAC0F"],"scenarios":["游戏收藏","复古专题","像素风小工具"],"vibe":"四色绿阶、像素字体、90 年代掌机","font":"mono","fontSpec":"像素/等宽字体做标题与数字，正文等宽；全大写英文标签","radius":4,"border":"hard","shadow":"hard","layout":"grid","spacing":"像素网格对齐：间距取 8 的倍数，边框 2px 深绿","components":"绿阶色块不用其他颜色；按钮像掌机按键（深绿底浅字）；进度条用方块格；图标像素化","taboos":"只用四色绿阶，绝不引入彩色；不用圆角大卡和柔投影；不用抗锯齿感的细线"},{"id":"S21","name":"Cassette 84","tagline":"磁带与霓虹，合成波之夜","category":"复古拟物","mode":"dark","colors":["#191423","#2A2138","#F4E9FF","#FF2E88","#00E5FF"],"scenarios":["音乐收藏","复古派对","影视专题"],"vibe":"80 年代合成波：深紫夜、粉青霓虹、铬字","font":"sans","fontSpec":"标题粗斜体无衬线带字距，正文无衬线；英文全大写做装饰","radius":8,"border":"hairline","shadow":"soft","layout":"poster","spacing":"海报式：大标题占屏，信息收在底部条带","components":"霓虹描边卡；粉青双色对撞；横线网格地平线做背景纹；按钮霓虹描边透明底","taboos":"不用暖黄和绿色；霓虹发光只给标题与边框，正文保持可读；不用圆角气泡"},{"id":"S22","name":"Newsprint Sepia","tagline":"旧报纸的黄，墨香未散","category":"复古拟物","mode":"light","colors":["#EFE3CC","#F7EDD8","#3E2F23","#9A5B2E","#B23A2E"],"scenarios":["历史与档案","老照片墙","怀旧专题"],"vibe":"泛黄纸面、铅字、印章红，像翻开一册旧档案","font":"serif","fontSpec":"衬线全站；标题粗衬线，正文 15px 行高 1.9；日期用汉字数字点缀","radius":2,"border":"hairline","shadow":"none","layout":"editorial","spacing":"报纸栏式：边距 20px，栏线细棕，图注小字","components":"纸色卡无投影；印章式红色方块做标记；照片带白边相框；按钮棕色描边衬线字","taboos":"不用纯白底和冷色；不用圆角胶囊；红色只做印章大小"},{"id":"S23","name":"Chrome Y2K","tagline":"千禧铬面，果冻的反光","category":"复古拟物","mode":"light","colors":["#E8EEF5","#FFFFFF","#1B2A4A","#3D7BFF","#FF7AC6"],"scenarios":["潮流收藏","个人主页","千禧专题"],"vibe":"Y2K 未来感：铬银、果冻蓝粉、气泡圆角","font":"rounded","fontSpec":"圆润无衬线，标题 700 带轻微字距；英文点缀全大写","radius":18,"border":"hairline","shadow":"soft","layout":"playful","spacing":"卡片间距 14px，内距 18px","components":"白卡 + 蓝灰柔投影 + 顶部高光线；主按钮果冻蓝全圆角带内高光；粉色给徽章；星芒小装饰","taboos":"不用哑光灰和大地色；不用直角硬边；高光效果克制不做满屏玻璃"},{"id":"S24","name":"Acid Poster","tagline":"酸性海报，荧光黄打底","category":"大胆撞色","mode":"light","colors":["#F4FF3D","#FFFFFF","#0A0A0A","#FF2E88","#0038FF"],"scenarios":["活动与演出","潮牌专题","招募与公告"],"vibe":"街头海报、酸性设计、第一眼就抓住人","font":"sans","fontSpec":"标题超粗无衬线全大写紧字距，正文无衬线 500；字号对比极端","radius":0,"border":"hard","shadow":"hard","layout":"poster","spacing":"海报式贴边排版；信息块用黑边框硬投影切分","components":"荧光黄底 + 黑字；粉蓝色块对撞；贴纸式标签微旋转；按钮黑底荧光字直角","taboos":"不用灰色和柔和投影；不用圆角；正文区回到白底保证可读"},{"id":"S25","name":"Cobalt Punch","tagline":"钴蓝整屏，黄红出拳","category":"大胆撞色","mode":"dark","colors":["#0A1E6E","#1230A0","#FFFFFF","#FFCC00","#FF4D2E"],"scenarios":["体育与赛事","品牌活动","数据海报"],"vibe":"整屏钴蓝的压迫感，黄红像拳头一样跳出来","font":"sans","fontSpec":"标题超粗无衬线，白字；数字巨大化；标签黄字全大写","radius":6,"border":"none","shadow":"none","layout":"poster","spacing":"大色块分区，边距 18px，标题贴边","components":"蓝底白字；黄色只给关键数字与主按钮（黄底蓝字）；红色给警示与比分；卡片用更亮一阶的蓝","taboos":"不用灰色文字；黄红不同时大面积出现；不用细线条装饰"},{"id":"S26","name":"Tomato Block","tagline":"番茄红与墨绿，市集的热闹","category":"大胆撞色","mode":"light","colors":["#FFF1E6","#FFFFFF","#1A1A1A","#E63B2E","#0B6E4F"],"scenarios":["美食与市集","团购与清单","节庆专题"],"vibe":"市集招牌的热闹：番茄红、墨绿、奶油底","font":"sans","fontSpec":"标题粗无衬线，正文无衬线；价格数字放大加粗","radius":10,"border":"hard","shadow":"hard","layout":"grid","spacing":"卡片间距 12px，内距 16px","components":"白卡黑边硬投影；红绿标签轮换；主按钮番茄红；价签式徽章微旋转","taboos":"红绿面积要分主次不五五开；不用粉紫色；不用柔投影"},{"id":"S27","name":"Ultraviolet","tagline":"紫外线场，荧光绿破局","category":"大胆撞色","mode":"dark","colors":["#1B0533","#2A0A4A","#F5EFFF","#9D4DFF","#C6FF00"],"scenarios":["电竞与潮流","夜场活动","新品发布"],"vibe":"深紫场 + 酸性绿，像夜店灯光打在海报上","font":"sans","fontSpec":"标题超粗无衬线全大写，正文无衬线；英文装饰字距拉开","radius":8,"border":"hairline","shadow":"soft","layout":"poster","spacing":"海报式：大标题 + 底部信息条，边距 18px","components":"深紫卡紫描边；荧光绿只给主按钮与关键数字（绿底黑字）；紫色做氛围与次级按钮","taboos":"荧光绿不做正文色；不用暖色；发光只给标题描边"},{"id":"S28","name":"Orange Circuit","tagline":"橙蓝电路，能量感拉满","category":"大胆撞色","mode":"light","colors":["#FFF4E8","#FFFFFF","#201409","#FF6B00","#0057FF"],"scenarios":["运动与健身","科技产品","挑战与打卡"],"vibe":"橙蓝互补的能量感，像运动品牌的主视觉","font":"sans","fontSpec":"标题粗无衬线带斜切感（可用 italic），数字等宽粗体","radius":12,"border":"none","shadow":"soft","layout":"dashboard","spacing":"卡片间距 12px，内距 16px，数据区突出大数字","components":"白卡橙色柔投影；主按钮橙色实心；蓝色给链接与次级数据；进度条橙色粗线","taboos":"橙蓝不混成渐变；不用粉紫；背景保持奶油白不抢戏"},{"id":"S29","name":"上海·海派摩登","city":"上海","tagline":"外滩灯火，梧桐影里的摩登","category":"中国城市","mode":"dark","colors":["#162126","#20323A","#F5EDDC","#1F7A6D","#D9A441"],"scenarios":["海派品牌","咖啡与展览","本地生活空间"],"vibe":"石库门的烟火气配外滩的摩登感，精致、讲究、有腔调，像武康路梧桐影下的一杯咖啡","font":"serif","fontSpec":"标题衬线（Songti SC / Noto Serif SC）带字距，正文无衬线 15px；英文眉题全大写加字距，如 SHANGHAI","radius":6,"border":"hairline","shadow":"soft","layout":"editorial","spacing":"页面边距 20px，区块间距 26px；报头式细线分隔，留白克制不空洞","components":"深青卡 + 细金线描边；石库门拱门形图片框（上圆下方）；Art Deco 放射纹只做页眉/空状态装饰；主按钮深青实心，金色只给线条与序号","taboos":"不用赛博霓虹和粉紫渐变；金色不做大面积填充；不用官方徽标与商标图案","motif":"skyline","headline":"外滩的灯<br>亮过梧桐影","elements":"外滩天际线剪影、东方明珠双球塔、石库门拱门、梧桐叶影、Art Deco 放射纹（均为原创几何图形，不用官方徽标）","keywords":"上海 外滩 东方明珠 石库门 梧桐 武康路 海派 旗袍 shanghai"},{"id":"S30","name":"北京·故宫红墙","city":"北京","tagline":"红墙黄瓦，胡同里的京味儿","category":"中国城市","mode":"light","colors":["#F7EFE3","#FFF9EE","#2B2118","#A62B1F","#D9A441"],"scenarios":["文化专题","老北京生活","博物馆与展览"],"vibe":"故宫红墙的庄重配胡同灰砖的日常，厚重、体面、有人情味，像秋天午后走过一条老胡同","font":"serif","fontSpec":"标题衬线加粗（Songti SC），正文无衬线 15px 行高 1.8；眉题红字小号加字距","radius":4,"border":"hairline","shadow":"none","layout":"editorial","spacing":"边距 20px，区块间距 28px；横线分隔如宫墙分段，标题区留足呼吸","components":"米纸底 + 红墙色标题与主按钮；琉璃黄只给序号、屋脊式小装饰与关键数字；卡片细棕描边无投影；印章式红方块做标记","taboos":"不用大面积金黄铺底；不用卡通宫廷风和龙纹堆砌；不用官方徽标与商标图案","motif":"palace","headline":"红墙之外<br>秋光正好","elements":"故宫式屋脊与红墙、琉璃瓦黄、胡同灰砖、四合院门环、银杏叶（原创剪影，不用官方徽标）","keywords":"北京 故宫 红墙 胡同 四合院 天坛 京味 beijing"},{"id":"S31","name":"成都·茶馆慢生活","city":"成都","tagline":"盖碗茶一掀，巴适得板","category":"中国城市","mode":"light","colors":["#F1F3E4","#FFFEF6","#2E3B2A","#4E7A3A","#D98E32"],"scenarios":["茶馆与慢生活","火锅探店","本地休闲空间"],"vibe":"竹椅盖碗茶的松弛感，慢、巴适、不着急，像人民公园茶馆里晒一下午太阳","font":"rounded","fontSpec":"圆润无衬线，标题 700 字重；方言卖点可做大字标题，正文 15px 行高 1.8","radius":20,"border":"none","shadow":"soft","layout":"grid","spacing":"卡片间距 14px，内距 18px，页面边距 18px，节奏放慢、留白给足","components":"奶油白大圆角卡 + 竹青柔投影；主按钮竹青全圆角；盖碗茶/竹影做空状态插画；标签用芙蓉橙浅底","taboos":"不用快节奏的霓虹与硬投影；不用密集数据表；熊猫元素只做黑白小点缀不做主角卖萌","motif":"tea","headline":"盖碗茶慢日子","elements":"盖碗茶与竹椅、竹影、芙蓉花、老茶馆木桌纹（原创图形）","keywords":"成都 茶馆 盖碗茶 巴适 熊猫 火锅 人民公园 chengdu"},{"id":"S32","name":"广州·岭南早茶","city":"广州","tagline":"一盅两件，饮茶先啦","category":"中国城市","mode":"light","colors":["#FFF4E0","#FFFDF5","#33241A","#B84A2B","#1F7A6D"],"scenarios":["早茶与老字号","粤式美食","岭南文化空间"],"vibe":"蒸笼热气配骑楼拱廊，热闹、讲究、有人情味，像清晨茶楼里的一句「饮茶先」","font":"rounded","fontSpec":"圆润无衬线标题 700，正文 15px；粤语短句做点缀标题，价格数字放大加粗","radius":16,"border":"none","shadow":"soft","layout":"grid","spacing":"卡片间距 12px，内距 16px，页面边距 16px；信息热闹但分区清楚","components":"暖米卡 + 砖红主按钮；岭南绿给标签与成功状态；骑楼拱门形图片框；满洲窗彩玻色块只做小面积拼贴装饰","taboos":"红绿面积分主次不五五开；不用冷灰蓝大面积；不用官方徽标与老字号商标图案","motif":"dimsum","headline":"一盅两件","elements":"蒸笼与茶盅、骑楼拱廊、满洲窗彩色玻璃、木棉花（原创图形）","keywords":"广州 早茶 饮茶 骑楼 岭南 粤菜 dim sum guangzhou"},{"id":"S33","name":"西安·盛唐长安","city":"西安","tagline":"长安月下，城墙灯火千年","category":"中国城市","mode":"dark","colors":["#1D1710","#2A2118","#F3E5C8","#B23A2E","#D9A441"],"scenarios":["历史文化专题","古都旅行","博物馆空间"],"vibe":"盛唐的气象配城墙的厚重，恢弘、沉稳、有故事，像夜里站在城墙上看长安灯火","font":"serif","fontSpec":"标题衬线加粗带字距，正文无衬线 15px 行高 1.85；眉题金色小字全大写","radius":4,"border":"hairline","shadow":"none","layout":"editorial","spacing":"边距 20px，区块间距 28px；标题区如城门洞开，留白显气势","components":"暖黑底 + 米金字；朱红只给主按钮与印章标记；回纹/云纹细线做分隔装饰；卡片暗棕描边无投影","taboos":"不用金碧辉煌式满屏金；不用卡通唐装风；不用官方徽标与商标图案","motif":"pagoda","headline":"长安月下<br>城墙灯火","elements":"大雁塔式塔影、城墙垛口、唐式回纹、灯笼光点（原创剪影）","keywords":"西安 长安 大雁塔 城墙 盛唐 兵马俑 xian"},{"id":"S34","name":"苏州·园林月洞","city":"苏州","tagline":"月洞门外，一园清风","category":"中国城市","mode":"light","colors":["#EEF2EC","#FBFDF8","#24332B","#3E6B5A","#5B7A8C"],"scenarios":["园林与茶空间","江南旅行","慢生活博客"],"vibe":"粉墙黛瓦、移步换景的精致，安静、讲究、留白即景，像拙政园里转过一座月洞门","font":"serif","fontSpec":"衬线标题字距拉开 0.06em，正文 15px 行高 1.95；注脚小字灰绿","radius":14,"border":"hairline","shadow":"none","layout":"editorial","spacing":"超大留白：区块间距 36px，页面边距 22px，一屏只讲一景","components":"几乎无卡片，细线与花窗格纹分隔；月洞门圆形图片框做视觉锚点；主按钮黛绿实心，黛青只给链接与注脚","taboos":"不用高饱和色和大圆角气泡；不用密集列表；不用官方徽标与商标图案","motif":"moongate","headline":"月洞门外<br>一园清风","elements":"月洞门圆框、花窗格纹、太湖石轮廓、粉墙黛瓦（原创图形）","keywords":"苏州 园林 月洞门 拙政园 江南 粉墙黛瓦 suzhou"},{"id":"S35","name":"杭州·西湖烟雨","city":"杭州","tagline":"西湖烟雨，荷叶田田","category":"中国城市","mode":"light","colors":["#EAF1F0","#FDFEFB","#22383A","#2F6F6A","#B98A44"],"scenarios":["江南旅行","茶与器物","湖边生活空间"],"vibe":"烟雨西湖的朦胧配龙井的清香，柔和、诗意、不张扬，像雨天在苏堤上慢慢走","font":"serif","fontSpec":"衬线标题 + 无衬线正文 15px 行高 1.9；日期注脚用小字加字距","radius":14,"border":"hairline","shadow":"soft","layout":"list","spacing":"页面边距 18px，卡片内距 16px，间距 12px；如湖面波纹层层展开","components":"雾白卡 + 青绿细描边与极淡投影；荷叶绿主按钮；断桥拱形做页眉装饰；金棕只给序号与提醒","taboos":"不用高饱和蓝绿铺满屏；不用硬投影和锐角；不用官方徽标与商标图案","motif":"lake","headline":"西湖边走走","elements":"断桥拱影、远塔剪影、荷叶、烟雨斜线、湖波纹（原创图形）","keywords":"杭州 西湖 龙井 苏堤 断桥 雷峰塔 hangzhou"},{"id":"S36","name":"长沙·湘辣夜市","city":"长沙","tagline":"湘辣过瘾，夜市不打烊","category":"中国城市","mode":"dark","colors":["#1E1214","#2C1A1E","#FFF0E6","#E63B2E","#FFB224"],"scenarios":["夜市美食","湘菜探店","夜生活空间"],"vibe":"辣椒的热辣配夜市霓虹，热闹、过瘾、越夜越精神，像五一广场凌晨还排着队","font":"sans","fontSpec":"标题超粗无衬线，正文无衬线 15px；招牌式大字标题带一点倾斜感","radius":12,"border":"none","shadow":"soft","layout":"playful","spacing":"卡片间距 12px，内距 16px，边距 16px；信息像夜市摊位一样热闹但不乱","components":"深夜底 + 辣椒红主按钮；霓虹招牌式描边标签（红/黄二选一）；卡片深棕红 + 微光投影；黄色只给价格与关键数字","taboos":"红黄不同时大面积抢戏；不用粉紫夜店风；不用官方徽标与商标图案","motif":"chili","headline":"今晚吃辣<br>夜市开摊","elements":"辣椒、霓虹招牌框、湘江波纹、夜市小摊灯串（原创图形）","keywords":"长沙 湘菜 夜市 辣椒 臭豆腐 湘江 changsha"},{"id":"S37","name":"武汉·江城热干","city":"武汉","tagline":"过早一碗面，江城一天醒","category":"中国城市","mode":"light","colors":["#FDF0D5","#FFFDF4","#2E2A20","#C96A06","#1D6F8E"],"scenarios":["早餐与本地美食","江城生活","市井探店"],"vibe":"热干面的芝麻香配长江的开阔，实在、热乎、有江湖气，像清晨端着碗站在街边过早","font":"sans","fontSpec":"标题粗无衬线，正文 15px；方言短句做大字点缀，数字等宽对齐","radius":12,"border":"hairline","shadow":"soft","layout":"list","spacing":"页面边距 16px，卡片内距 16px，间距 12px；实在紧凑不拖沓","components":"暖黄纸面卡 + 橙主按钮；江水蓝给链接与次级数据；长江大桥线条做页眉分隔；标签用江蓝浅底","taboos":"橙蓝不混渐变；不用精致小清新留白过度；不用官方徽标与商标图案","motif":"bridge","headline":"江城过早","elements":"长江大桥剪影、黄鹤楼式楼阁、热干面碗、江波纹（原创图形）","keywords":"武汉 热干面 过早 长江大桥 黄鹤楼 江城 wuhan"},{"id":"S38","name":"厦门·海岛慢邮","city":"厦门","tagline":"海风寄来一张明信片","category":"中国城市","mode":"light","colors":["#EAF6F7","#FFFFFF","#173A42","#128091","#E86A4A"],"scenarios":["海岛旅行","文艺小店","慢生活记录"],"vibe":"海岛的慢配三角梅的艳，清新、文艺、不赶时间，像在鼓浪屿巷子里寄一张明信片","font":"rounded","fontSpec":"圆润无衬线标题 700，正文 15px 行高 1.85；邮戳式小字加字距做装饰","radius":20,"border":"none","shadow":"soft","layout":"playful","spacing":"卡片间距 14px，内距 18px，边距 18px；留白像海面一样开阔","components":"白卡 + 海蓝柔投影大圆角；主按钮海蓝全圆角；邮戳圆圈/邮票齿边做标签装饰；珊瑚橙只给提醒与收藏状态","taboos":"不用深海军蓝压抑底色；不用硬边框；不用官方徽标与商标图案","motif":"lighthouse","headline":"海风寄来<br>一张明信片","elements":"海浪、灯塔、三角梅、红屋顶小楼、邮戳圆圈（原创图形）","keywords":"厦门 鼓浪屿 海岛 三角梅 灯塔 xiamen"},{"id":"S39","name":"大理·风花雪月","city":"大理","tagline":"苍山雪，洱海月","category":"中国城市","mode":"light","colors":["#EDF3F7","#FFFFFF","#263645","#3A6EA5","#C96F8E"],"scenarios":["旅行与旅居","扎染手作","慢生活空间"],"vibe":"苍山洱海的开阔配白族扎染的蓝，自由、治愈、想留下来，像在洱海边等一场日落","font":"serif","fontSpec":"衬线标题 + 无衬线正文 15px 行高 1.9；眉题小字加字距","radius":18,"border":"hairline","shadow":"soft","layout":"grid","spacing":"卡片间距 14px，内距 18px，边距 18px；呼吸感强不拥挤","components":"雾白卡 + 苍蓝细描边；扎染纹样条只做页眉/标签底纹；主按钮苍蓝实心，玫粉只给花与收藏点缀","taboos":"不用高饱和旅游海报色；扎染纹不铺满背景；不用官方徽标与商标图案","motif":"mountainlake","headline":"苍山洱海间","elements":"苍山雪线、洱海波光、白族扎染纹、云朵（原创图形）","keywords":"大理 苍山 洱海 风花雪月 扎染 dali"},{"id":"S40","name":"新疆·西域集市","city":"新疆","tagline":"巴扎开市，瓜果飘香","category":"中国城市","mode":"light","colors":["#FBF0DC","#FFF9EC","#3A2A1A","#B3541E","#1F7A6D"],"scenarios":["集市与美食","西域旅行","手作与织物"],"vibe":"巴扎的热闹配艾德莱斯的艳，丰盛、异域、烟火气足，像走进大巴扎被瓜果香包围","font":"sans","fontSpec":"标题粗无衬线带字距，正文 15px；纹样条纹代替英文装饰字","radius":10,"border":"hairline","shadow":"soft","layout":"grid","spacing":"卡片间距 12px，内距 16px，边距 16px；丰盛但分区如摊位整齐","components":"沙暖卡 + 陶土橙主按钮；孔雀绿给标签；拱门形图片框；艾德莱斯式彩条纹只做细边装饰","taboos":"彩条纹不做大面积背景；不用沙漠黄单调铺满；不用官方徽标与商标图案","motif":"bazaar","headline":"巴扎开市啦","elements":"拱门与穹顶、艾德莱斯式彩条纹、葡萄藤、沙丘曲线（原创图形）","keywords":"新疆 巴扎 集市 葡萄 艾德莱斯 西域 xinjiang"},{"id":"S41","name":"拉萨·雪域经幡","city":"拉萨","tagline":"雪山之下，经幡迎风","category":"中国城市","mode":"dark","colors":["#14202E","#1E2F42","#F2F6FA","#2E7FB8","#E8B33D"],"scenarios":["高原旅行","雪域文化","心灵空间"],"vibe":"高原蓝天配雪山经幡，辽阔、纯净、有信仰感，像站在山口看经幡被风吹满","font":"sans","fontSpec":"标题粗无衬线带字距，正文 15px 行高 1.85；眉题金色小字加字距","radius":12,"border":"hairline","shadow":"none","layout":"poster","spacing":"海报式大标题 + 底部信息条，边距 18px；留白如高原天空","components":"深空蓝底 + 雪白字；经幡五色三角旗只做页眉一条装饰；主按钮天蓝实心，金色只给关键数字与线条","taboos":"五色不铺满界面；不用神秘主义符号堆砌；不用官方徽标与商标图案","motif":"flags","headline":"雪域经幡","elements":"雪山轮廓、五色经幡三角旗串、高原云朵（原创图形）","keywords":"拉萨 雪山 经幡 高原 布达拉宫 lhasa"},{"id":"S42","name":"呼和浩特·草原长调","city":"呼和浩特","tagline":"草原长调，风吹草低","category":"中国城市","mode":"light","colors":["#EEF6E3","#FDFFF6","#26351F","#4E8C3A","#2E6FA7"],"scenarios":["草原旅行","游牧文化","户外空间"],"vibe":"草原的辽阔配长调的悠远，自由、开阔、心一下就静了，像躺在草地上看云走","font":"rounded","fontSpec":"圆润无衬线标题 700，正文 15px 行高 1.85；眉题小字加字距","radius":18,"border":"none","shadow":"soft","layout":"grid","spacing":"卡片间距 14px，内距 18px，边距 18px；开阔留白不拥挤","components":"奶白卡 + 草绿柔投影；蒙古包圆顶形图片框；主按钮草绿全圆角，天蓝只给链接与天空装饰","taboos":"不用城市霓虹色；不用密集表格；不用官方徽标与商标图案","motif":"yurt","headline":"草原长调","elements":"蒙古包、草原丘陵、云朵、勒勒车轮纹（原创图形）","keywords":"呼和浩特 草原 蒙古包 长调 内蒙古 hohhot"},{"id":"S43","name":"哈尔滨·冰雪童话","city":"哈尔滨","tagline":"冰雪亮灯，童话开场","category":"中国城市","mode":"dark","colors":["#10233B","#1A3352","#EFF7FF","#4DA3FF","#FFD166"],"scenarios":["冰雪旅行","冬日专题","童话感空间"],"vibe":"冰雕的晶莹配中央大街的暖灯，梦幻、清冷又温暖，像走进一座亮灯的冰雪城堡","font":"rounded","fontSpec":"圆润无衬线标题 700，正文 15px；雪花小字装饰加字距","radius":18,"border":"hairline","shadow":"soft","layout":"playful","spacing":"卡片间距 14px，内距 18px，边距 18px；如雪地留白","components":"深蓝夜卡 + 冰蓝细描边；主按钮冰蓝实心，暖黄只给灯光与关键数字；雪花圆点做背景装饰","taboos":"不用冷灰压抑底；发光只给灯与标题；不用官方徽标与商标图案","motif":"ice","headline":"冰雪亮灯<br>童话开场","elements":"冰堡塔楼、雪花、面包石纹、冰面反光（原创图形）","keywords":"哈尔滨 冰雪大世界 中央大街 雪 harbin"},{"id":"S44","name":"青岛·红瓦碧海","city":"青岛","tagline":"红瓦绿树，碧海蓝天","category":"中国城市","mode":"light","colors":["#EAF4F8","#FFFFFF","#1E3440","#1D7A8C","#C94F38"],"scenarios":["海滨旅行","老城漫步","海鲜美食"],"vibe":"红瓦屋顶配碧海蓝天，清爽、明亮、有海风的味道，像在老城坡道上望见海","font":"sans","fontSpec":"标题粗无衬线，正文 15px 行高 1.8；眉题海蓝小字加字距","radius":14,"border":"hairline","shadow":"soft","layout":"list","spacing":"页面边距 16px，卡片内距 16px，间距 12px；清爽透气","components":"白卡 + 海蓝细描边；红瓦色只给屋顶装饰、序号与提醒；主按钮海蓝实心；海浪线做分隔装饰","taboos":"红蓝面积分主次；不用深海压抑底；不用官方徽标与商标图案","motif":"redroof","headline":"红瓦碧海边","elements":"红瓦屋顶小楼、海浪、栈桥与回澜阁式亭、 海鸥弧线（原创图形）","keywords":"青岛 红瓦碧海 栈桥 海滨 qingdao"},{"id":"S45","name":"景德镇·青花瓷都","city":"景德镇","tagline":"青花一笔，窑火千年","category":"中国城市","mode":"light","colors":["#EFF4F8","#FFFFFF","#1D3557","#2456A6","#4A90C4"],"scenarios":["陶瓷与手作","窑火文化","器物空间"],"vibe":"青花蓝白的雅致配窑火的温度，克制、讲究、手作感，像捧起一只刚出窑的青花碗","font":"serif","fontSpec":"衬线标题 + 无衬线正文 15px 行高 1.9；眉题青花蓝小字加字距","radius":16,"border":"hairline","shadow":"soft","layout":"grid","spacing":"卡片间距 14px，内距 18px，边距 18px；如瓷面留白","components":"瓷白卡 + 青花蓝细描边；缠枝纹只做卡片角落小装饰；主按钮青花蓝实心，浅蓝给标签底","taboos":"不用大面积蓝铺底；缠枝纹不铺满背景；不用官方徽标与商标图案","motif":"vase","headline":"青花瓷都","elements":"瓷瓶轮廓、青花缠枝纹、窑火光点、瓷片弧线（原创图形）","keywords":"景德镇 青花 瓷器 窑 jingdezhen"},{"id":"S46","name":"徽州·水墨徽派","city":"徽州","tagline":"粉墙黛瓦，水墨徽州","category":"中国城市","mode":"light","colors":["#F4F1EA","#FDFBF5","#222222","#3A3A3A","#A63D2A"],"scenarios":["徽派建筑","水墨文化","古村旅行"],"vibe":"粉墙黛瓦配水墨山水的淡，雅致、克制、诗意，像走进宏村的水口桥边","font":"serif","fontSpec":"衬线全站，标题粗衬线字距拉开，正文 15px 行高 1.95；印章红小字点缀","radius":3,"border":"hairline","shadow":"none","layout":"editorial","spacing":"边距 22px，区块间距 36px；如宣纸留白，一屏一景","components":"宣纸底 + 墨黑字；马头墙阶梯形做页眉装饰；印章红只做小方块标记与关键链接；卡片细灰描边无投影","taboos":"不用彩色大面积；不用圆角气泡；不用官方徽标与商标图案","motif":"huizhou","headline":"粉墙黛瓦<br>水墨徽州","elements":"马头墙阶梯山墙、黛瓦屋顶、水墨远山、水口拱桥（原创图形）","keywords":"徽州 徽派 马头墙 粉墙黛瓦 宏村 huizhou"}],"categories":["极简现代","杂志排版","暗黑仪表","趣味插画","复古拟物","大胆撞色","中国城市"]};
+var STYLES = DATA.styles;
+var CATEGORIES = DATA.categories;
+var COLOR_ROLES = ["背景", "卡面", "文字", "主色", "点缀"];
+
+var state = { query: "", mode: "all", cats: new Set(), favOnly: false, favs: new Set(), selected: null, featuredId: "S29", featuredScreen: "home" };
+
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function byId(id){return STYLES.filter(function(s){return s.id===id;})[0];}
+
+function buildPrompt(s){
+  var palette = s.colors.map(function(hex,i){return "- " + COLOR_ROLES[i] + " " + hex;}).join("\n");
+  var cityBlock = s.school ? ["",
+    "## 青花斗彩母风格（18 城统一派系）",
+    "白瓷底 + 钴蓝淡描（淡分水晕染，不用大面积浓蓝与重阴影）+ 本地淡彩黄绿粉赭点缀（占比 ≤20%），像斗彩瓷器：地标嵌入缠枝莲花窗开光，海水江崖纹极淡收底、倒影极淡，回纹边框，书法城市大字竖排题字，大面积留白，釉面微光；小红印章小而醒目。",
+    "",
+    "## 地标与本地生活（具体可认，本地人一眼认出）",
+    s.landmark + "。本地生活元素：" + s.life + "。插画三层景深：前景地标大而具体、中景街区生活、远景轮廓淡分水晕染；地标与本地生活融合在同一开光里，不要方块/像素剪影冒充地标。",
+    "",
+    "## 组件瓷化",
+    "白釉卡（白卡 + 淡钴蓝细描边 + 釉面微光）、淡钴蓝按钮、回纹分隔线、开光地标插画做页眉与空状态；本地淡彩只点缀不铺满，不用官方徽标与商标图案。",
+    "",
+    "## 藏彩蛋",
+    "插画里藏了本地小彩蛋：" + s.eggs + "。做页面时把它们藏进页眉插画、空状态或角落小图里，让本地人放大找得到。"
+  ] : [];
+  return [
+    "请按「" + s.name + "（" + s.id + "）」这套 UI 风格来设计整个页面，不要自由发挥配色和圆角。",
+    "",
+    "## 气质",
+    s.tagline + "。" + s.vibe + "。" + (s.mode === "dark" ? "深色界面" : "浅色界面") + "。",
+    "",
+    "## 色板（严格使用，不要新增颜色）",
+    palette,
+    "",
+    "## 字体",
+    s.fontSpec,
+    "",
+    "## 间距与圆角",
+    s.spacing + "。圆角统一 " + s.radius + "px" + (s.radius === 0 ? "（直角）" : "") + "，不要混用其他圆角。",
+    "",
+    "## 组件",
+    s.components,
+    "",
+    "## 禁忌",
+    s.taboos,
+    "",
+    "## 适用场景参考",
+    s.scenarios.join("、"),
+    "",
+    "手机优先单列布局，桌面端再扩展为多列；所有可点元素至少 36px 高。"
+  ].concat(cityBlock).join("\n");
+}
+
+function singleMarkdown(s){
+  return [
+    "# " + s.id + " " + s.name + " · UI 设计规范",
+    "",
+    "> " + s.tagline + "｜" + s.category + " · " + (s.mode === "dark" ? "深色" : "浅色") + "｜适用：" + s.scenarios.join("、"),
+    "",
+    "把下面整段粘贴给 AI，并说明你要做的页面，它就会按这套风格生成。",
+    "",
+    "---",
+    "",
+    buildPrompt(s),
+    ""
+  ].join("\n");
+}
+
+function allMarkdown(){
+  var head = [
+    "# UI 风格库 · 全部 " + STYLES.length + " 套设计规范",
+    "",
+    STYLES.length + " 套原创 UI 风格，免费可用，含中国城市系列 18 套。挑一套，把它那一节的规范整段粘贴给 AI，并说明你要做的页面，它就会按这套风格生成。",
+    "",
+    "## 目录",
+    ""
+  ];
+  STYLES.forEach(function(s){
+    head.push("- " + s.id + " " + s.name + " — " + s.tagline + "（" + s.category + " · " + (s.mode === "dark" ? "深色" : "浅色") + "）");
+  });
+  head.push("");
+  var body = STYLES.map(function(s){
+    var prompt = buildPrompt(s).replace(/^## /gm, "### ");
+    return [
+      "---",
+      "",
+      "## " + s.id + " " + s.name + " — " + s.tagline,
+      "",
+      s.category + " · " + (s.mode === "dark" ? "深色" : "浅色") + "｜适用：" + s.scenarios.join("、"),
+      "",
+      prompt,
+      ""
+    ].join("\n");
+  }).join("\n");
+  return head.join("\n") + "\n" + body;
+}
+
+function downloadText(filename, text){
+  var blob = new Blob(["\ufeff" + text], { type: "text/markdown;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+
+function copyText(text){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallback(); });
+  }
+  return Promise.resolve(fallback());
+}
+
+var toastTimer = null;
+function showToast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.hidden = true; }, 2400);
+}
+
+function heartSVG(filled){
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (filled ? "#e63b5a" : "none") +
+    '" stroke="' + (filled ? "#e63b5a" : "currentColor") +
+    '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+}
+/* ── 纯 CSS 手机样机（无外链图片） ── */
+var FONT_STACK = {
+  sans: "system-ui,'PingFang SC',sans-serif",
+  serif: "'Songti SC','Noto Serif SC',Georgia,serif",
+  mono: "ui-monospace,'SF Mono',Menlo,monospace",
+  rounded: "ui-rounded,'PingFang SC',system-ui,sans-serif"
+};
+function pal(s){
+  if (s.motif) return { bg:"#F9F5EC", surface:"#FFFEF9", ink:s.colors[2], primary:s.colors[3], accent:"#93B4D8" };
+  return { bg:s.colors[0], surface:s.colors[1], ink:s.colors[2], primary:s.colors[3], accent:s.colors[4] };
+}
+function cardCss(s,p){
+  var border = s.border === "hard" ? "1.5px solid " + p.ink
+    : s.border === "hairline" ? "1px solid " + p.ink + "22" : "1px solid transparent";
+  var shadow = s.shadow === "hard" ? "3px 3px 0 " + p.ink
+    : s.shadow === "soft" ? "0 4px 12px " + p.primary + "26" : "none";
+  return "background:" + p.surface + ";border-radius:" + Math.max(2, Math.min(s.radius,18)) + "px;border:" + border + ";box-shadow:" + shadow + ";";
+}
+function bar(w,color,o,h){
+  o = o == null ? 0.16 : o; h = h || 6;
+  return '<div style="width:' + w + ';height:' + h + 'px;border-radius:' + (h/2) + 'px;background:' + color + ';opacity:' + o + '"></div>';
+}
+function statusBar(p){
+  var bars = [3,5,7].map(function(h){
+    return '<span style="width:2.5px;height:' + h + 'px;border-radius:1px;background:' + p.ink + ';opacity:.8"></span>';
+  }).join("");
+  return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 12px 2px">' +
+    '<span style="font-size:8px;font-weight:700;color:' + p.ink + ';opacity:.8">9:41</span>' +
+    '<span style="width:34px;height:9px;border-radius:5px;background:' + p.ink + ';opacity:.85"></span>' +
+    '<span style="display:flex;gap:2px;align-items:flex-end">' + bars + '</span></div>';
+}
+function homeScreen(s,p){
+  var card = cardCss(s,p);
+  var btnR = s.radius === 0 ? 0 : 999;
+  if (s.layout === "editorial") {
+    var cols = [0,1].map(function(){
+      return '<div style="flex:1;display:flex;flex-direction:column;gap:5px">' +
+        bar("92%",p.ink,.3,5) + bar("100%",p.ink,.18,5) + bar("78%",p.ink,.18,5) + bar("88%",p.ink,.18,5) + '</div>';
+    }).join("");
+    return '<div style="padding:6px 14px;display:flex;flex-direction:column;gap:8px">' +
+      '<div style="text-align:center;font-size:9px;letter-spacing:4px;color:' + p.primary + ';font-weight:700">THE WEEKLY</div>' +
+      '<div style="border-top:2px solid ' + p.ink + ';border-bottom:.5px solid ' + p.ink + ';height:3px"></div>' +
+      '<div style="font-size:19px;line-height:1.25;font-weight:800;color:' + p.ink + '">'+ (s.headline || '城市的清晨<br>从一杯咖啡开始') +'</div>' +
+      '<div style="display:flex;gap:6px;align-items:center"><span style="font-size:8px;color:' + p.primary + ';font-weight:700;letter-spacing:1px">专栏</span>' + bar("34%",p.ink,.35,5) + '</div>' +
+      '<div style="height:64px;border-radius:' + Math.min(s.radius,6) + 'px;background:linear-gradient(135deg,' + p.primary + ' 55%,' + p.accent + ' 55%);position:relative;overflow:hidden">' +
+        '<span style="position:absolute;right:10px;top:8px;width:22px;height:22px;border-radius:50%;background:' + p.bg + ';opacity:.9"></span></div>' +
+      '<div style="display:flex;gap:10px">' + cols + '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;margin-top:2px">' +
+        '<span style="width:14px;height:14px;border-radius:50%;background:' + p.accent + '"></span>' + bar("30%",p.ink,.45,5) +
+        '<span style="margin-left:auto;font-size:8px;color:' + p.primary + ';font-weight:700">阅读全文 →</span></div></div>';
+  }
+  if (s.layout === "dashboard") {
+    var chart = [38,55,42,68,50,82,64,95].map(function(h,i){
+      return '<div style="flex:1;height:' + h + '%;border-radius:2px;background:' + (i===7?p.accent:p.primary) + ';opacity:' + (i===7?1:(0.55+i*0.05)) + '"></div>';
+    }).join("");
+    var tiles = [{k:"活跃",v:"3,204"},{k:"转化",v:"6.8%"}].map(function(t){
+      return '<div style="' + card + 'flex:1;min-width:0;padding:8px 10px"><div style="font-size:8px;color:' + p.ink + ';opacity:.55">' + t.k + '</div>' +
+        '<div style="font-size:14px;font-weight:800;white-space:nowrap;color:' + p.ink + ';font-family:' + FONT_STACK.mono + '">' + t.v + '</div></div>';
+    }).join("");
+    var prog = [80,55].map(function(w,i){
+      var c = i ? p.accent : p.primary;
+      return '<div style="display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:' + c + '"></span>' +
+        '<div style="flex:1;height:5px;border-radius:3px;background:' + p.ink + '1f"><div style="width:' + w + '%;height:100%;border-radius:3px;background:' + c + '"></div></div>' +
+        '<span style="font-size:8px;color:' + p.ink + ';opacity:.6;font-family:' + FONT_STACK.mono + '">' + w + '%</span></div>';
+    }).join("");
+    return '<div style="padding:8px 12px;display:flex;flex-direction:column;gap:9px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<span style="font-size:8px;letter-spacing:2px;color:' + p.ink + ';opacity:.55;font-weight:700">OVERVIEW</span>' +
+        '<span style="display:flex;align-items:center;gap:3px;font-size:8px;color:' + p.primary + ';font-weight:700"><span style="width:6px;height:6px;border-radius:50%;background:' + p.primary + '"></span>正常</span></div>' +
+      '<div><div style="font-size:25px;font-weight:800;white-space:nowrap;color:' + p.ink + ';line-height:1;font-family:' + FONT_STACK.mono + '">12,480</div>' +
+        '<div style="font-size:8px;color:' + p.ink + ';opacity:.55;margin-top:3px">今日总量 · <span style="color:' + p.accent + ';font-weight:700">▲ 8.2%</span></div></div>' +
+      '<div style="' + card + 'padding:10px 10px 8px;display:flex;align-items:flex-end;gap:5px;height:74px">' + chart + '</div>' +
+      '<div style="display:flex;gap:8px">' + tiles + '</div>' +
+      '<div style="' + card + 'padding:8px 10px;display:flex;flex-direction:column;gap:6px">' + prog + '</div></div>';
+  }
+  if (s.layout === "playful") {
+    var chips = ["全部","收藏","新到"].map(function(t,i){
+      return '<span style="font-size:9px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + (i===0?p.ink:p.surface) +
+        ';color:' + (i===0?p.bg:p.ink) + ';border:' + (s.border==="hard" ? "1.5px solid " + p.ink : "none") + '">' + t + '</span>';
+    }).join("");
+    var rows = [p.accent,p.primary].map(function(c,i){
+      return '<div style="' + card + 'padding:10px;display:flex;gap:9px;align-items:center">' +
+        '<span style="width:34px;height:34px;border-radius:50%;background:' + c + ';display:grid;place-items:center;color:#fff;font-size:14px;flex-shrink:0">' + (i?"★":"♥") + '</span>' +
+        '<div style="flex:1;display:flex;flex-direction:column;gap:5px">' + bar("70%",p.ink,.75,7) + bar("48%",p.ink,.25,6) + '</div>' +
+        '<span style="font-size:10px;font-weight:800;color:' + c + '">+' + (i?5:12) + '</span></div>';
+    }).join("");
+    return '<div style="display:flex;flex-direction:column;gap:10px">' +
+      '<div style="background:' + p.primary + ';border-radius:0 0 26px 26px;padding:10px 14px 16px;position:relative;overflow:hidden">' +
+        '<span style="position:absolute;right:-12px;top:-14px;width:52px;height:52px;border-radius:50%;background:' + p.accent + ';opacity:.85"></span>' +
+        '<span style="position:absolute;right:34px;bottom:6px;width:14px;height:14px;border-radius:50%;background:#ffffff88"></span>' +
+        '<div style="font-size:9px;color:#fff;opacity:.85;font-weight:700;position:relative">'+ (s.city ? s.city + '你好' : '你好呀') +'</div>' +
+        '<div style="font-size:17px;font-weight:800;color:#fff;margin-top:2px;position:relative">'+ (s.headline || '今天收集了<br>12 颗星星') +'</div></div>' +
+      '<div style="padding:0 12px;display:flex;gap:6px">' + chips + '</div>' +
+      '<div style="padding:0 12px;display:flex;flex-direction:column;gap:8px">' + rows + '</div>' +
+      '<div style="padding:0 12px"><div style="background:' + p.accent + ';color:#fff;text-align:center;font-size:11px;font-weight:800;padding:9px 0;border-radius:' + btnR + 'px;border:' +
+        (s.border==="hard" ? "1.5px solid " + p.ink : "none") + ';box-shadow:' + (s.shadow==="hard" ? "3px 3px 0 " + p.ink : "none") + '">继续收集</div></div></div>';
+  }
+  if (s.layout === "poster") {
+    var parts = s.name.split(/[ ·]/);
+    return '<div style="padding:10px 13px;display:flex;flex-direction:column;gap:9px;height:100%">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<span style="font-size:8px;font-weight:800;letter-spacing:2px;color:' + p.ink + '">EST. 2026</span>' +
+        '<span style="font-size:8px;font-weight:800;padding:2px 7px;background:' + p.accent + ';color:#fff;transform:rotate(3deg)">NEW</span></div>' +
+      '<div style="font-size:27px;font-weight:900;line-height:1.05;color:' + p.ink + ';letter-spacing:-.5px">' +
+        esc((parts[0]||"").toUpperCase()) + '<br><span style="color:' + p.primary + '">' + esc((parts[1]||"STYLE").toUpperCase()) + '</span></div>' +
+      '<div style="display:flex;gap:6px">' +
+        '<div style="flex:1.4;height:58px;background:' + p.primary + ';border-radius:' + Math.min(s.radius,8) + 'px;position:relative;overflow:hidden">' +
+          '<span style="position:absolute;left:8px;bottom:6px;font-size:16px;font-weight:900;color:#fff">01</span>' +
+          '<span style="position:absolute;right:-10px;top:-10px;width:36px;height:36px;border-radius:50%;background:' + p.accent + '"></span></div>' +
+        '<div style="flex:1;height:58px;background:' + p.accent + ';border-radius:' + Math.min(s.radius,8) + 'px"></div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:5px">' + bar("88%",p.ink,.8,7) + bar("62%",p.ink,.3,6) + '</div>' +
+      '<div style="margin-top:auto;background:' + p.ink + ';color:' + p.bg + ';text-align:center;font-size:11px;font-weight:800;letter-spacing:2px;padding:10px 0;border-radius:' + Math.min(s.radius,8) + 'px">立即参加 →</div></div>';
+  }
+  if (s.layout === "grid") {
+    var cells = [p.primary,p.accent,p.accent,p.primary].map(function(c){
+      return '<div style="' + card + 'padding:10px 11px;display:flex;flex-direction:column;gap:6px">' +
+        '<span style="width:22px;height:22px;border-radius:' + (s.radius>14?"50%":"6px") + ';background:' + c + ';opacity:.9"></span>' +
+        bar("72%",p.ink,.7,6) + bar("46%",p.ink,.25,5) + '</div>';
+    }).join("");
+    return '<div style="padding:8px 12px;display:flex;flex-direction:column;gap:10px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><div>' +
+        '<div style="font-size:9px;color:' + p.ink + ';opacity:.55">' + (s.city || '下午好') + '</div>' +
+        '<div style="font-size:16px;font-weight:800;color:' + p.ink + '">'+ (s.headline || '我的小院') +'</div></div>' +
+        '<span style="width:28px;height:28px;border-radius:50%;background:' + p.accent + ';display:grid;place-items:center;color:#fff;font-size:12px">✿</span></div>' +
+      '<div style="background:' + p.primary + ';border-radius:' + Math.min(s.radius+4,20) + 'px;padding:12px 13px;position:relative;overflow:hidden">' +
+        '<span style="position:absolute;right:-14px;bottom:-18px;width:58px;height:58px;border-radius:50%;background:#ffffff2e"></span>' +
+        '<div style="font-size:9px;color:#fff;opacity:.85;position:relative">本周进度</div>' +
+        '<div style="font-size:20px;font-weight:800;color:#fff;position:relative">86%</div>' +
+        '<div style="height:6px;border-radius:3px;background:#ffffff40;margin-top:7px;position:relative"><div style="width:86%;height:100%;border-radius:3px;background:#fff"></div></div></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + cells + '</div></div>';
+  }
+  /* list */
+  var items = [p.primary,p.accent,p.primary].map(function(c,i){
+    return '<div style="' + card + 'padding:10px 11px;display:flex;gap:9px;align-items:center">' +
+      '<span style="width:26px;height:26px;border-radius:' + Math.min(s.radius,10) + 'px;background:' + c + ';flex-shrink:0;opacity:.92"></span>' +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:5px">' + bar((78-i*14)+"%",p.ink,.75,7) + bar("46%",p.ink,.25,6) + '</div>' +
+      '<span style="font-size:11px;color:' + p.ink + ';opacity:.35">›</span></div>';
+  }).join("");
+  return '<div style="padding:8px 13px;display:flex;flex-direction:column;gap:10px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div>' +
+      '<div style="font-size:9px;color:' + p.ink + ';opacity:.55">' + (s.city || '早上好') + '</div>' +
+      '<div style="font-size:16px;font-weight:800;color:' + p.ink + '">'+ (s.headline || '今日清单') +'</div></div>' +
+      '<span style="width:28px;height:28px;border-radius:50%;background:' + p.primary + ';color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700">你</span></div>' +
+    '<div style="' + card + 'padding:7px 11px;display:flex;align-items:center;gap:6px">' +
+      '<span style="font-size:10px;color:' + p.ink + ';opacity:.45">⌕</span>' + bar("42%",p.ink,.22,6) + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:8px">' + items + '</div>' +
+    '<div style="background:' + p.primary + ';color:#fff;text-align:center;font-size:11px;font-weight:700;padding:10px 0;border-radius:' + btnR + 'px">＋ 新建一条</div></div>';
+}
+function altScreen(s,p,kind){
+  var card = cardCss(s,p);
+  if (kind === "list") {
+    var seg = ["进行中","已完成"].map(function(t,i){
+      return '<span style="flex:1;text-align:center;font-size:9px;font-weight:700;padding:4px 0;border-radius:999px;background:' +
+        (i===0?p.surface:"transparent") + ';color:' + p.ink + '">' + t + '</span>';
+    }).join("");
+    var rows = [0,1,2,3].map(function(i){
+      return '<div style="' + card + 'padding:9px 11px;display:flex;gap:8px;align-items:center">' +
+        '<span style="width:16px;height:16px;border-radius:50%;border:1.5px solid ' + (i<2?p.primary:p.ink+"44") +
+        ';background:' + (i<2?p.primary:"transparent") + ';color:#fff;font-size:9px;display:grid;place-items:center;flex-shrink:0">' + (i<2?"✓":"") + '</span>' +
+        '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + bar((82-i*11)+"%",p.ink,i<2?.35:.75,6) + bar("40%",p.ink,.22,5) + '</div>' +
+        '<span style="font-size:8px;font-weight:700;color:' + (i%2?p.accent:p.primary) + '">' + (i%2?"重要":"日常") + '</span></div>';
+    }).join("");
+    return '<div style="padding:8px 13px;display:flex;flex-direction:column;gap:9px">' +
+      '<div style="font-size:14px;font-weight:800;white-space:nowrap;color:' + p.ink + '">全部条目</div>' +
+      '<div style="display:flex;background:' + p.ink + '14;border-radius:999px;padding:3px">' + seg + '</div>' + rows + '</div>';
+  }
+  if (kind === "stats") {
+    var rows2 = [{c:p.primary,w:68},{c:p.accent,w:45},{c:p.ink,w:30}].map(function(r){
+      return '<div style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;border-radius:2px;background:' + r.c + '"></span>' +
+        '<div style="flex:1;height:6px;border-radius:3px;background:' + p.ink + '1c"><div style="width:' + r.w + '%;height:100%;border-radius:3px;background:' + r.c + '"></div></div>' +
+        '<span style="font-size:8px;color:' + p.ink + ';opacity:.6">' + r.w + '%</span></div>';
+    }).join("");
+    return '<div style="padding:8px 13px;display:flex;flex-direction:column;gap:10px;align-items:center">' +
+      '<div style="font-size:14px;font-weight:800;white-space:nowrap;color:' + p.ink + ';align-self:flex-start">本周概览</div>' +
+      '<div style="width:92px;height:92px;border-radius:50%;background:conic-gradient(' + p.primary + ' 0 68%,' + p.accent + ' 68% 86%,' + p.ink + '1c 86% 100%);display:grid;place-items:center">' +
+        '<div style="width:66px;height:66px;border-radius:50%;background:' + p.bg + ';display:grid;place-items:center;text-align:center"><div>' +
+          '<div style="font-size:17px;font-weight:800;color:' + p.ink + ';line-height:1">68%</div>' +
+          '<div style="font-size:7px;color:' + p.ink + ';opacity:.55">完成率</div></div></div></div>' +
+      '<div style="width:100%;display:flex;flex-direction:column;gap:7px">' + rows2 + '</div>' +
+      '<div style="' + card + 'width:100%;padding:9px 11px;display:flex;justify-content:space-between">' +
+        '<span style="font-size:9px;color:' + p.ink + ';opacity:.6">连续打卡</span>' +
+        '<span style="font-size:11px;font-weight:800;color:' + p.primary + '">21 天</span></div></div>';
+  }
+  var stats = [["128","收藏"],["36","作品"],["9","徽章"]].map(function(pair){
+    return '<div style="text-align:center"><div style="font-size:14px;font-weight:800;color:' + p.ink + '">' + pair[0] + '</div>' +
+      '<div style="font-size:8px;color:' + p.ink + ';opacity:.55">' + pair[1] + '</div></div>';
+  }).join("");
+  var menu = ["我的收藏","偏好设置","关于"].map(function(t){
+    return '<div style="' + card + 'padding:9px 11px;display:flex;justify-content:space-between;align-items:center">' +
+      '<span style="font-size:10px;font-weight:600;color:' + p.ink + '">' + t + '</span>' +
+      '<span style="font-size:11px;color:' + p.ink + ';opacity:.35">›</span></div>';
+  }).join("");
+  return '<div style="padding:10px 13px;display:flex;flex-direction:column;gap:10px;align-items:center">' +
+    '<span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,' + p.primary + ',' + p.accent + ');display:grid;place-items:center;color:#fff;font-size:19px;font-weight:800">你</span>' +
+    '<div style="text-align:center"><div style="font-size:14px;font-weight:800;color:' + p.ink + '">创作者</div>' +
+      '<div style="font-size:8px;color:' + p.ink + ';opacity:.55;margin-top:2px">收集者 · 设计爱好者</div></div>' +
+    '<div style="display:flex;gap:16px">' + stats + '</div>' +
+    '<div style="width:100%;display:flex;flex-direction:column;gap:7px">' + menu + '</div>' +
+    '<div style="width:100%;background:' + p.primary + ';color:#fff;text-align:center;font-size:11px;font-weight:700;padding:9px 0;border-radius:' + (s.radius===0?0:999) + 'px">编辑资料</div></div>';
+}
+function phoneMockup(s,kind,width){
+  kind = kind || "home"; width = width || 150;
+  var p = pal(s);
+  var screen = kind === "home" ? homeScreen(s,p) : altScreen(s,p,kind);
+  return '<div aria-hidden="true" style="width:' + width + 'px;aspect-ratio:9/18.6;border-radius:' + (width*0.16) + 'px;background:#17181c;padding:' +
+    Math.max(4,width*0.028) + 'px;box-shadow:0 14px 30px rgba(20,20,30,.22),inset 0 0 0 1px rgba(255,255,255,.14);flex-shrink:0;font-family:' + FONT_STACK[s.font] + '">' +
+    '<div style="width:100%;height:100%;border-radius:' + (width*0.135) + 'px;background:' + p.bg + ';overflow:hidden;display:flex;flex-direction:column">' +
+    statusBar(p) +
+    '<div style="flex:1;overflow:hidden">' + screen + '</div>' +
+    '<div style="display:flex;justify-content:center;padding-bottom:6px"><span style="width:42px;height:4px;border-radius:2px;background:' + p.ink + ';opacity:.35"></span></div>' +
+    '</div></div>';
+}
+
+
+/* ── 中国城市 · 青花瓷母风格（18 城统一） ──
+   白瓷底 + 钴蓝分水四档，地标绘入缠枝莲花窗开光，海水江崖纹收底，
+   回纹边框、书法城市大字、留白、釉面微光，小红印章为唯一暖色。
+   全部原创 SVG 手绘，无外链图、无方块剪影。 */
+var CITY_META = {
+  S29:{landmark:"东方明珠双球塔 · 外滩万国建筑 · 石库门", life:"黄浦江游船、梧桐叶影、石库门拱门", sub:"黄浦江畔·海纳百川", main:"#1D4E9E", deep:"#12315E"},
+  S30:{landmark:"故宫角楼 · 天坛祈年殿 · 胡同", life:"筒子河倒影、老松、胡同灰砖门楼", sub:"红墙之外·秋光正好", main:"#1B4A96", deep:"#102E5C"},
+  S31:{landmark:"宽窄巷子 · 熊猫 · 盖碗茶", life:"竹椅盖碗茶、青砖院落、竹影灯笼", sub:"青砖院落·盖碗清茶", main:"#2456A6", deep:"#16386E"},
+  S32:{landmark:"广州塔小蛮腰 · 骑楼 · 陈家祠", life:"骑楼拱廊、满洲窗、蒸笼茶盅、木棉", sub:"一盅两件·岭南清晨", main:"#1F5AA8", deep:"#143A6E"},
+  S33:{landmark:"大雁塔 · 钟楼 · 明城墙", life:"城墙灯笼、唐式回纹、长安月", sub:"长安月下·城墙灯火", main:"#1A4488", deep:"#0F2C58"},
+  S34:{landmark:"月洞门 · 虎丘塔 · 小桥流水", life:"太湖石、花窗、乌篷船、粉墙黛瓦", sub:"月洞门外·一园清风", main:"#2C62AC", deep:"#1B406E"},
+  S35:{landmark:"雷峰塔 · 断桥 · 三潭印月", life:"荷叶莲蓬、烟雨、湖上小舟", sub:"西湖烟雨·断桥残雪", main:"#2A5FA6", deep:"#183E6C"},
+  S36:{landmark:"橘子洲 · 岳麓书院 · 夜市霓虹", life:"湘江波纹、夜市招牌、辣椒串", sub:"湘江北去·夜市开摊", main:"#1D4E9E", deep:"#122F5E"},
+  S37:{landmark:"黄鹤楼 · 长江大桥 · 樱花", life:"江面轮渡、樱花枝、过早小摊", sub:"江城过早·黄鹤归来", main:"#2258A4", deep:"#153A6C"},
+  S38:{landmark:"日光岩 · 菽庄花园 · 三角梅", life:"海浪、红屋顶小楼、邮戳、帆船", sub:"海风寄来·一张明信片", main:"#2766B2", deep:"#17436E"},
+  S39:{landmark:"崇圣寺三塔 · 苍山洱海 · 扎染", life:"扎染布纹、洱海波光、云朵", sub:"苍山洱海·风花雪月", main:"#2C62AC", deep:"#1C4272"},
+  S40:{landmark:"喀什古城 · 葡萄架 · 艾德莱斯纹", life:"土拱门巷、葡萄藤、集市纹带", sub:"西域集市·葡萄架下", main:"#1F52A0", deep:"#133664"},
+  S41:{landmark:"布达拉宫 · 经幡 · 雪山", life:"五色经幡（青花分水）、高原云、转经筒", sub:"雪域经幡·高原之光", main:"#1B4E9C", deep:"#10325F"},
+  S42:{landmark:"大召寺 · 蒙古包 · 草原", life:"草原丘陵、勒勒车、羊群、长调云朵", sub:"草原长调·风吹草低", main:"#2A62A8", deep:"#1A4070"},
+  S43:{landmark:"圣索菲亚教堂洋葱顶 · 冰堡", life:"冰灯、雪花、面包石街、冰面反光", sub:"冰雪亮灯·童话开场", main:"#2E68B4", deep:"#1C4674"},
+  S44:{landmark:"栈桥回澜阁 · 红瓦绿树", life:"海鸥、帆船、海浪、德式老城屋顶", sub:"红瓦绿树·碧海蓝天", main:"#2766B2", deep:"#17436E"},
+  S45:{landmark:"青花大瓶 · 龙窑 · 烟囱", life:"缠枝莲纹、窑火、瓷片、拉坯轮", sub:"瓷都窑火·青花一色", main:"#2456A6", deep:"#16386E"},
+  S46:{landmark:"宏村月沼 · 马头墙 · 油菜花", life:"水口拱桥、倒影、油菜花田", sub:"粉墙黛瓦·水墨徽州", main:"#1E4C94", deep:"#122F5C"}
+};
+var CITY_EGGS = {
+  S29:"白玉兰、生煎、电车", S30:"雨燕、冰糖葫芦、布鞋", S31:"熊猫盖碗茶、掏耳朵",
+  S32:"虾饺、木棉花", S33:"肉夹馍、兵马俑藏砖", S34:"评弹琵琶、桂花糕",
+  S35:"龙井茶、小伞", S36:"臭豆腐、辣椒", S37:"热干面、樱花",
+  S38:"三角梅、沙茶面", S39:"扎染、风花雪月藏字", S40:"葡萄、馕",
+  S41:"转经筒、酥油茶", S42:"马头琴、奶茶", S43:"冰棍、雪人",
+  S44:"啤酒、蛤蜊", S45:"拉坯、窑火", S46:"毛豆腐、油菜花"
+};
+var CITY_SCHOOL = "青花斗彩 · 缠枝莲开光";
+STYLES.forEach(function(s){
+  var m = CITY_META[s.id];
+  if (!m) return;
+  s.school = CITY_SCHOOL; s.landmark = m.landmark; s.life = m.life;
+  s.mode = "light"; s.font = "serif"; s.radius = 14; s.border = "hairline"; s.shadow = "soft";
+  s.colors = ["#F9F5EC", "#FFFEF9", "#2A4A73", "#4A74AC", "#B03A2E"];
+  s.vibe = s.vibe + "，整座城以青花斗彩描绘：白瓷底、钴蓝淡描、本地淡彩点缀、小红印章点题";
+  s.fontSpec = "标题书法/衬线大字（STKaiti / Songti SC / Noto Serif SC），城市名竖排题字；正文无衬线 15px 行高 1.8；英文小字全大写拉开字距";
+  s.components = "白釉卡（#FFFEF9 + 淡钴蓝细描边 + 釉面微光）、淡钴蓝按钮、回纹分隔线；页眉与空状态用缠枝莲开光地标插画，海水江崖纹极淡收底；本地淡彩（黄绿粉赭）只点缀，小红印章只做标记";
+  s.taboos = "禁大面积浓蓝与重阴影，钴蓝只做淡描与淡分水；本地淡彩（黄绿粉赭）占比不超过 20%；倒影极淡；不用方块/像素剪影冒充地标；不用官方徽标与商标图案";
+  s.elements = m.landmark + "；本地生活：" + m.life + "（原创青花斗彩描绘）";
+  s.eggs = CITY_EGGS[s.id] || "";
+});
+
+/* 钴蓝分水四档 */
+var ART = null, artUid = 0;
+function artColors(s){
+  var m = CITY_META[s.id] || {};
+  return { paper:"#FAF6EE", white:"#FFFEF9", deep:"#33587F", main:"#5F88BC",
+           mid:"#93B4D8", pale:"#C2D6EC", wash:"#E8EFF7", faint:"#F4F7FB", seal:"#B03A2E",
+           yellow:"#E8C87A", green:"#A8C69A", pink:"#EFC3C0", ochre:"#D9A679", redSoft:"#D97B6C", ink:"#22364F" };
+}
+function f(n){ return Math.round(n * 10) / 10; }
+function path(d, fill, op, stroke, sw){
+  return '<path d="' + d + '" fill="' + (fill || "none") + '"' +
+    (op != null ? ' opacity="' + op + '"' : "") +
+    (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 1.4) + '" stroke-linecap="round" stroke-linejoin="round"' : "") + '/>';
+}
+function line(x1,y1,x2,y2,c,w,op){
+  return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+c+'" stroke-width="'+(w||1.2)+'" stroke-linecap="round"'+(op!=null?' opacity="'+op+'"':'')+'/>';
+}
+function circ(cx,cy,r,fill,op,stroke,sw){
+  return '<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r)+'" fill="'+(fill||"none")+'"'+(op!=null?' opacity="'+op+'"':'')+
+    (stroke?' stroke="'+stroke+'" stroke-width="'+(sw||1.2)+'"':'')+'/>';
+}
+function ell(cx,cy,rx,ry,fill,op,stroke,sw){
+  return '<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(rx)+'" ry="'+f(ry)+'" fill="'+(fill||"none")+'"'+(op!=null?' opacity="'+op+'"':'')+
+    (stroke?' stroke="'+stroke+'" stroke-width="'+(sw||1.2)+'"':'')+'/>';
+}
+function rect(x,y,w,h,fill,op,rx){
+  return '<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+(rx||0)+'" fill="'+fill+'"'+(op!=null?' opacity="'+op+'"':'')+'/>';
+}
+/* 祥云：螺旋云头 + 流云尾 */
+function cloud(x,y,s,op){
+  var C = ART;
+  return '<g opacity="'+(op||.8)+'" fill="none" stroke="'+C.mid+'" stroke-width="1.5" stroke-linecap="round">' +
+    path('M'+f(x)+' '+f(y)+' q'+f(14*s)+' '+f(-9*s)+' '+f(26*s)+' '+f(-2*s)+' q'+f(12*s)+' '+f(-6*s)+' '+f(20*s)+' '+f(2*s), "none") +
+    path('M'+f(x+4*s)+' '+f(y+5*s)+' q'+f(16*s)+' '+f(6*s)+' '+f(34*s)+' '+f(1*s)+' q'+f(10*s)+' '+f(-2*s)+' '+f(16*s)+' '+f(2*s), "none") +
+    path('M'+f(x+12*s)+' '+f(y-2*s)+' q'+f(5*s)+' '+f(-6*s)+' '+f(11*s)+' '+f(-2*s)+' q'+f(-5*s)+' '+f(5*s)+' '+f(-10*s)+' '+f(3*s), "none") +
+    '</g>' + ell(x+22*s, y+1*s, 20*s, 6*s, C.pink, .38);
+}
+function birds(x,y,s,op){
+  var C = ART;
+  return '<g fill="none" stroke="'+C.deep+'" stroke-width="1.3" stroke-linecap="round" opacity="'+(op||.7)+'">' +
+    path('M'+f(x)+' '+f(y)+' q'+f(4*s)+' '+f(-4*s)+' '+f(8*s)+' 0 q'+f(4*s)+' '+f(-4*s)+' '+f(8*s)+' 0',"none") +
+    path('M'+f(x+22*s)+' '+f(y+7*s)+' q'+f(3*s)+' '+f(-3*s)+' '+f(6*s)+' 0 q'+f(3*s)+' '+f(-3*s)+' '+f(6*s)+' 0',"none") + '</g>';
+}
+/* 远山分水：三层晕染 */
+function farMountains(y,h,op){
+  var C = ART;
+  return path('M96 '+y+' L140 '+(y-h*.7)+' L172 '+(y-h*.35)+' L206 '+(y-h)+' L240 '+(y-h*.45)+' L272 '+(y-h*.8)+' L322 '+y+' Z', C.pale, op*.34) +
+         path('M96 '+y+' L152 '+(y-h*.45)+' L196 '+(y-h*.15)+' L238 '+(y-h*.6)+' L282 '+(y-h*.25)+' L322 '+y+' Z', C.mid, op*.2) +
+         path('M96 '+y+' Q160 '+(y-8)+' 212 '+(y-3)+' Q272 '+(y-9)+' 322 '+y+' L322 '+(y+6)+' L96 '+(y+6)+' Z', C.wash, op*.8);
+}
+/* 海水江崖纹：层层浪花 scallop */
+function seaWaves(y,h){
+  var C = ART, out = rect(96,y,226,h,C.wash,.75), rows = 3, r, i, x, d;
+  for (r = 0; r < rows; r++){
+    var yy = y + 4 + r * (h / rows), rad = 13 - r * 2;
+    d = 'M96 ' + f(yy + rad);
+    for (x = 96; x < 322; x += rad * 2) d += ' a' + rad + ' ' + rad + ' 0 0 1 ' + (rad * 2) + ' 0';
+    out += path(d + ' L322 ' + (y + h) + ' L96 ' + (y + h) + ' Z', r === 0 ? C.pale : (r === 1 ? C.mid : C.main), .16 + r * .09);
+    var d2 = 'M96 ' + f(yy + rad);
+    for (x = 96; x < 322; x += rad * 2) d2 += ' a' + rad + ' ' + rad + ' 0 0 1 ' + (rad * 2) + ' 0';
+    out += path(d2, "none", .7, C.white, 1.4);
+  }
+  for (i = 0; i < 14; i++) out += circ(108 + i * 15 + (i % 3) * 4, y + 8 + (i % 4) * 6, 1.4, C.white, .9);
+  return out;
+}
+function waterLines(y,n,w){
+  var C = ART, out = "";
+  for (var i = 0; i < n; i++){
+    var yy = y + i * 6, x0 = 118 + (i % 3) * 22;
+    out += path('M'+x0+' '+yy+' q18 -3 36 0 t36 0' + (w ? ' t36 0' : ''), "none", .55 - i * .07, C.mid, 1.4);
+  }
+  return out;
+}
+/* 飞檐屋顶 */
+function roof(cx,y,w,h,fill){
+  var C = ART, x0 = cx - w/2, x1 = cx + w/2;
+  var d = 'M'+f(x0)+' '+f(y)+' Q'+f(x0+5)+' '+f(y-h*.62)+' '+f(cx-w*.27)+' '+f(y-h*.78)+
+          ' L'+f(cx+w*.27)+' '+f(y-h*.78)+' Q'+f(x1-5)+' '+f(y-h*.62)+' '+f(x1)+' '+f(y)+
+          ' Q'+f(x1-11)+' '+f(y+4)+' '+f(cx+w*.3)+' '+f(y+1.5)+' L'+f(cx-w*.3)+' '+f(y+1.5)+
+          ' Q'+f(x0+11)+' '+f(y+4)+' '+f(x0)+' '+f(y)+' Z';
+  var tiles = "";
+  for (var i = -3; i <= 3; i++){
+    tiles += path('M'+f(cx+i*w*.11)+' '+f(y-h*.72)+' Q'+f(cx+i*w*.13)+' '+f(y-h*.3)+' '+f(cx+i*w*.15)+' '+f(y), "none", .35, C.white, 1);
+  }
+  return path(d, "#E6ECF4", .96, C.main, 1.1) + tiles +
+    line(cx-w*.3, y-h*.8, cx+w*.3, y-h*.8, C.ochre, 2.6) +
+    circ(cx-w*.3, y-h*.84, 2.2, C.ochre) + circ(cx+w*.3, y-h*.84, 2.2, C.ochre);
+}
+function lattice(x,y,w,h,c){
+  var C = ART, out = rect(x,y,w,h,C.faint,1) + '<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" fill="none" stroke="'+(c||C.deep)+'" stroke-width="1.4"/>';
+  var i;
+  for (i = 1; i < 4; i++) out += line(x + w*i/4, y, x + w*i/4, y + h, c || C.mid, .9, .8);
+  for (i = 1; i < 3; i++) out += line(x, y + h*i/3, x + w, y + h*i/3, c || C.mid, .9, .8);
+  out += circ(x+w/2, y+h/2, Math.min(w,h)*.22, "none", .9, c || C.mid, 1.1);
+  return out;
+}
+/* 楼阁：多层飞檐 + 柱廊 */
+function pavilion(cx,base,w,tiers,tierH){
+  var C = ART, out = "", y = base, i, tw, bw;
+  for (i = 0; i < tiers; i++){
+    tw = w * (1 - i * .17); bw = tw * .72;
+    var bodyH = tierH * .62, topY = y - bodyH;
+    out += rect(cx-bw/2, topY, bw, bodyH, i % 2 ? "#F7EDEA" : C.faint, 1);
+    out += '<rect x="'+f(cx-bw/2)+'" y="'+f(topY)+'" width="'+f(bw)+'" height="'+f(bodyH)+'" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+    for (var k = 0; k <= 4; k++) out += line(cx-bw/2 + bw*k/4, topY, cx-bw/2 + bw*k/4, y, C.deep, 1.6, .85);
+    out += lattice(cx-bw*.3, topY+3, bw*.6, bodyH-6, C.mid);
+    out += roof(cx, topY + 2, tw, tierH * .5, i === tiers-1 ? C.deep : C.main);
+    y = topY - tierH * .34;
+  }
+  out += line(cx, y+4, cx, y-8, C.deep, 2) + circ(cx, y-11, 3, C.main) + circ(cx, y-17, 1.8, C.deep);
+  return out;
+}
+/* 方塔（大雁塔式）：收分塔身 + 层层叠涩檐 */
+function squarePagoda(cx,base,w,h,tiers){
+  var C = ART, out = "", i;
+  out += path('M'+f(cx-w/2)+' '+base+' L'+f(cx-w*.34)+' '+f(base-h)+' L'+f(cx+w*.34)+' '+f(base-h)+' L'+f(cx+w/2)+' '+base+' Z', C.wash, 1, C.deep, 1.4);
+  for (i = 1; i <= tiers; i++){
+    var yy = base - h * i / tiers, ww = w * (1 - .3 * i / tiers);
+    out += line(cx-ww/2-3, yy, cx+ww/2+3, yy, C.deep, 2.4);
+    out += path('M'+f(cx-5)+' '+f(yy+h/tiers*.55)+' v'+f(-h/tiers*.34)+' a5 5 0 0 1 10 0 v'+f(h/tiers*.34)+' Z', C.deep, .9);
+  }
+  out += roof(cx, base-h+2, w*.86, 13, C.deep);
+  out += line(cx, base-h-9, cx, base-h-20, C.deep, 2) + circ(cx, base-h-22, 2.4, C.main);
+  return out;
+}
+/* 密檐塔（虎丘/雷峰式） */
+function eavePagoda(cx,base,w,h,tiers,lean){
+  var C = ART, out = "", i, dx = lean || 0;
+  out += path('M'+f(cx-w/2)+' '+base+' L'+f(cx+dx-w*.26)+' '+f(base-h)+' L'+f(cx+dx+w*.26)+' '+f(base-h)+' L'+f(cx+w/2)+' '+base+' Z', C.faint, 1, C.deep, 1.4);
+  for (i = 1; i <= tiers; i++){
+    var t = i / tiers, yy = base - h * t, xx = cx + dx * t, ww = w * (1.08 - .5 * t);
+    out += roof(xx, yy + 3, ww, 8, i % 2 ? C.main : C.deep);
+    out += path('M'+f(xx-4)+' '+f(yy+h/tiers*.6)+' v'+f(-h/tiers*.3)+' a4 4 0 0 1 8 0 v'+f(h/tiers*.3)+' Z', C.deep, .85);
+  }
+  out += line(cx+dx, base-h-2, cx+dx, base-h-14, C.deep, 2) + circ(cx+dx, base-h-16, 2.2, C.main);
+  return out;
+}
+function archBridge(x,y,w,h){
+  var C = ART;
+  var out = path('M'+x+' '+y+' Q'+f(x+w/2)+' '+f(y-h*1.5)+' '+f(x+w)+' '+y+' L'+f(x+w)+' '+f(y+7)+' Q'+f(x+w/2)+' '+f(y-h*1.5+11)+' '+x+' '+f(y+7)+' Z', C.wash, 1, C.deep, 1.4);
+  out += path('M'+f(x+w*.32)+' '+f(y+7)+' a'+f(w*.18)+' '+f(h*.95)+' 0 0 1 '+f(w*.36)+' 0 Z', C.paper, 1, C.deep, 1.3);
+  for (var i = 0; i <= 6; i++){
+    var t = i/6, px = x + w*t, py = y - Math.sin(t*Math.PI)*h*.72;
+    out += line(px, py-1, px, py-8, C.deep, 1.6) + circ(px, py-9.5, 1.7, C.main);
+  }
+  out += path('M'+x+' '+f(y-8)+' Q'+f(x+w/2)+' '+f(y-h*1.5-6)+' '+f(x+w)+' '+f(y-8), "none", .9, C.deep, 1.6);
+  return out;
+}
+function tree(x,y,s,op){
+  var C = ART;
+  var out = path('M'+x+' '+y+' q'+f(3*s)+' '+f(-16*s)+' '+f(-2*s)+' '+f(-28*s)+' M'+f(x+1*s)+' '+f(y-14*s)+' q'+f(-10*s)+' '+f(-6*s)+' '+f(-15*s)+' '+f(-14*s)+' M'+f(x+1*s)+' '+f(y-18*s)+' q'+f(10*s)+' '+f(-5*s)+' '+f(14*s)+' '+f(-13*s), "none", .95, C.deep, 2.2*s);
+  var blobs = [[-14,-34,13],[0,-42,15],[14,-33,12],[-6,-28,11],[8,-27,10]];
+  blobs.forEach(function(b,i){ out += ell(x+b[0]*s, y+b[1]*s, b[2]*s, b[2]*.72*s, i%2?C.green:C.pale, ((op||.92)-i*.06)*.72); });
+  blobs.forEach(function(b){ out += ell(x+b[0]*s-3*s, y+b[1]*s-3*s, b[2]*.55*s, b[2]*.36*s, C.pale, .55); });
+  return out;
+}
+function pine(x,y,s){
+  var C = ART;
+  var out = path('M'+x+' '+y+' q'+f(6*s)+' '+f(-18*s)+' '+f(2*s)+' '+f(-34*s), "none", 1, C.deep, 2.6*s);
+  [[-16,-30,17],[12,-38,15],[-4,-48,13]].forEach(function(b,i){
+    out += ell(x+b[0]*s, y+b[1]*s, b[2]*s, b[2]*.34*s, i===1?C.green:C.mid, .62);
+    out += ell(x+b[0]*s, y+b[1]*s-2*s, b[2]*.7*s, b[2]*.2*s, C.mid, .7);
+  });
+  return out;
+}
+function bamboo(x,y,h,s){
+  var C = ART, out = "";
+  [-7,0,8].forEach(function(off,i){
+    var hh = h * (1 - i*.14), xx = x + off*s;
+    out += line(xx, y, xx + (i-1)*4*s, y-hh, C.main, 2.4*s, .9);
+    for (var k = 1; k < 4; k++) out += line(xx-3*s, y-hh*k/4, xx+3*s, y-hh*k/4, C.deep, 1.2, .7);
+    for (var j = 0; j < 5; j++){
+      var ly = y - hh + j*9*s, dir = j % 2 ? 1 : -1;
+      out += path('M'+f(xx)+' '+f(ly)+' q'+f(dir*13*s)+' '+f(-4*s)+' '+f(dir*19*s)+' '+f(3*s)+' q'+f(dir*-11*s)+' '+f(2*s)+' '+f(dir*-19*s)+' '+f(-3*s)+' Z', C.green, .8);
+    }
+  });
+  return out;
+}
+function lantern(x,y,s){
+  var C = ART;
+  return line(x, y-14*s, x, y-7*s, C.deep, 1.2) +
+    ell(x, y, 8*s, 9.5*s, C.faint, 1, C.deep, 1.4) +
+    path('M'+f(x-8*s)+' '+y+' q'+f(8*s)+' '+f(4*s)+' '+f(16*s)+' 0 M'+f(x-6*s)+' '+f(y-6*s)+' q'+f(6*s)+' '+f(3*s)+' '+f(12*s)+' 0 M'+f(x-6*s)+' '+f(y+6*s)+' q'+f(6*s)+' '+f(3*s)+' '+f(12*s)+' 0', "none", .8, C.mid, 1) +
+    circ(x, y, 2.6*s, C.main, .9) +
+    line(x, y+9.5*s, x, y+16*s, C.deep, 1.2) + circ(x, y+18*s, 1.6*s, C.main);
+}
+function boat(x,y,s){
+  var C = ART;
+  return path('M'+f(x-20*s)+' '+y+' Q'+x+' '+f(y+9*s)+' '+f(x+22*s)+' '+y+' L'+f(x+15*s)+' '+f(y-3*s)+' L'+f(x-13*s)+' '+f(y-3*s)+' Z', C.deep, .95) +
+    path('M'+f(x-9*s)+' '+f(y-3*s)+' q'+f(9*s)+' '+f(-10*s)+' '+f(18*s)+' 0 Z', C.wash, 1, C.deep, 1.2) +
+    line(x, y-12*s, x, y-20*s, C.deep, 1.4) + path('M'+x+' '+f(y-20*s)+' l'+f(9*s)+' '+f(4*s)+' l'+f(-9*s)+' '+f(3*s)+' Z', C.main, .9);
+}
+function house(x,y,w,h,roofH){
+  var C = ART;
+  return rect(x, y-h, w, h, C.faint, 1) +
+    '<rect x="'+x+'" y="'+f(y-h)+'" width="'+w+'" height="'+h+'" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    roof(x+w/2, y-h+2, w+16, roofH || 15, C.deep) +
+    lattice(x+w*.12, y-h*.72, w*.3, h*.42, C.mid) +
+    path('M'+f(x+w*.58)+' '+y+' v'+f(-h*.52)+' a'+f(w*.13)+' '+f(w*.13)+' 0 0 1 '+f(w*.26)+' 0 v'+f(h*.52)+' Z', C.wash, 1, C.deep, 1.3);
+}
+/* 荷花 / 缠枝莲 */
+function lotus(x,y,s,op){
+  var C = ART, out = "";
+  [-52,-26,0,26,52].forEach(function(a,i){
+    var rad = a * Math.PI/180, px = x + Math.sin(rad)*13*s, py = y - Math.cos(rad)*6*s;
+    out += path('M'+x+' '+y+' Q'+f(px-6*s)+' '+f(py-8*s)+' '+f(px)+' '+f(py-16*s)+' Q'+f(px+6*s)+' '+f(py-8*s)+' '+x+' '+y+' Z',
+      i===2?"#F6DDD8":(i%2?C.pink:C.pale), (op||.95)-Math.abs(a)*.003, C.main, .7);
+  });
+  out += ell(x-16*s, y+4*s, 15*s, 6*s, C.mid, .55) + ell(x+17*s, y+5*s, 13*s, 5.5*s, C.green, .6);
+  return out;
+}
+function vine(x,y,s,flip){
+  var C = ART, d = flip ? -1 : 1;
+  var out = '<g fill="none" stroke="'+C.mid+'" stroke-width="1.6" stroke-linecap="round">' +
+    path('M'+x+' '+y+' q'+f(d*26*s)+' '+f(-6*s)+' '+f(d*34*s)+' '+f(-24*s)+' q'+f(d*5*s)+' '+f(-13*s)+' '+f(d*-6*s)+' '+f(-15*s)+' q'+f(d*-10*s)+' '+f(-1*s)+' '+f(d*-7*s)+' '+f(8*s), "none") +
+    path('M'+f(x+d*12*s)+' '+f(y-4*s)+' q'+f(d*4*s)+' '+f(-16*s)+' '+f(d*-8*s)+' '+f(-24*s)+' q'+f(d*-9*s)+' '+f(-5*s)+' '+f(d*-12*s)+' '+f(4*s), "none") +
+    path('M'+f(x+d*24*s)+' '+f(y-14*s)+' q'+f(d*14*s)+' '+f(-2*s)+' '+f(d*18*s)+' '+f(-12*s), "none") + '</g>';
+  out += lotus(x+d*36*s, y-30*s, .62*s, .96);
+  out += path('M'+f(x+d*6*s)+' '+f(y-16*s)+' q'+f(d*-13*s)+' '+f(-9*s)+' '+f(d*-20*s)+' '+f(-2*s)+' q'+f(d*10*s)+' '+f(9*s)+' '+f(d*20*s)+' '+f(2*s)+' Z', C.green, .75);
+  out += circ(x+d*44*s, y-12*s, 3.2*s, C.main, .9) + circ(x+d*2*s, y-34*s, 2.6*s, C.mid, .9);
+  return out;
+}
+function sealStamp(x,y,ch,s){
+  var C = ART, w = 17*(s||1);
+  return '<g transform="rotate(-3 '+x+' '+y+')">' + rect(x-w/2, y-w/2, w, w, C.seal, .96, 2.5) +
+    '<text x="'+x+'" y="'+f(y+w*.34)+'" text-anchor="middle" font-size="'+f(w*.72)+'" fill="#FFF7EC" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">'+ch+'</text></g>';
+}
+/* 回纹边框 */
+function fretBorder(){
+  var C = ART, out = '<rect x="7" y="7" width="346" height="226" fill="none" stroke="'+C.mid+'" stroke-width="1.6"/>' +
+    '<rect x="13" y="13" width="334" height="214" fill="none" stroke="'+C.mid+'" stroke-width=".9" opacity=".65"/>';
+  var i, x, y;
+  function unit(tx,ty,rot){
+    return '<g transform="translate('+tx+' '+ty+') rotate('+rot+')"><path d="M0 5 H11 V0 H3 V3.4 H7.4" fill="none" stroke="'+C.mid+'" stroke-width="1.4"/></g>';
+  }
+  for (i = 0; i < 20; i++){ x = 22 + i*16.2; out += unit(x, 8.6, 0) + unit(x+11, 231.4, 180); }
+  for (i = 0; i < 12; i++){ y = 24 + i*16.2; out += unit(8.6, y+11, -90) + unit(351.4, y, 90); }
+  [[13,13],[347,13],[13,227],[347,227]].forEach(function(p){
+    out += '<rect x="'+(p[0]-6)+'" y="'+(p[1]-6)+'" width="12" height="12" fill="'+C.paper+'" stroke="'+C.main+'" stroke-width="1.4"/>' +
+      path('M'+(p[0]-3.4)+' '+(p[1]+3.4)+' H'+(p[0]+3.4)+' V'+(p[1]-3.4)+' H'+(p[0]-.6)+' V'+(p[1]+.6), "none", 1, C.main, 1.4);
+  });
+  return out;
+}
+var ARCH_D = 'M212 18 C233 36 262 40 278 60 C300 68 308 90 304 113 C314 141 306 178 282 196 C258 215 166 215 142 196 C118 178 110 141 120 113 C116 90 124 68 146 60 C162 40 191 36 212 18 Z';
+function archFrame(){
+  var C = ART;
+  return path(ARCH_D, "none", 1, C.mid, 2.2) +
+    '<path d="'+ARCH_D+'" transform="translate(212 118) scale(.965) translate(-212 -118)" fill="none" stroke="'+C.mid+'" stroke-width="1" opacity=".8"/>' +
+    lotus(212, 26, .72, .98) + vine(118, 92, .8, false) + vine(306, 196, .78, true);
+}
+
+/* ── 18 城地标场景（开光内坐标 x≈110–314, 地面 y≈188） ── */
+function sceneShanghai(){
+  var C = ART, out = farMountains(150, 34, .7) + cloud(150,58,.9,.75) + cloud(238,44,.75,.65) + birds(258,66,1,.6);
+  /* 外滩万国建筑（右） */
+  out += rect(238,118,66,62,C.faint,1) + '<rect x="238" y="118" width="66" height="62" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  for (var i=0;i<5;i++) out += line(246+i*13,126,246+i*13,172,C.mid,2,.75);
+  out += line(238,124,304,124,C.deep,2) + line(238,172,304,172,C.deep,1.6);
+  out += path('M252 118 a13 12 0 0 1 26 0 Z', C.main, .95) + line(265,106,265,98,C.deep,1.8) + circ(265,96,2,C.main);
+  /* 海关钟楼 */
+  out += rect(284,84,17,96,C.wash,1) + '<rect x="284" y="84" width="17" height="96" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    path('M282 84 L292.5 68 L303 84 Z', C.deep) + circ(292.5,94,5.4,C.white,1,C.deep,1.3) +
+    line(292.5,94,292.5,90,C.deep,1.4) + line(292.5,94,295.5,95.5,C.deep,1.4);
+  /* 东方明珠（中） */
+  var cx = 196;
+  out += line(cx-24,186,cx-4,140,C.deep,3) + line(cx+24,186,cx+4,140,C.deep,3) + line(cx,186,cx,140,C.deep,3.4);
+  out += circ(cx-24,188,4,C.main) + circ(cx+24,188,4,C.main);
+  out += rect(cx-6,84,12,58,C.wash,1) + '<rect x="'+(cx-6)+'" y="84" width="12" height="58" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  [96,112,128].forEach(function(yy){ out += line(cx-6,yy,cx+6,yy,C.mid,2,.8); });
+  out += circ(cx,146,17,C.pale,1,C.deep,1.6) + circ(cx,76,12.5,C.mid,1,C.deep,1.6);
+  [146,76].forEach(function(cy,idx){
+    var r = idx?12.5:17;
+    out += path('M'+(cx-r)+' '+cy+' Q'+cx+' '+(cy+r*.42)+' '+(cx+r)+' '+cy, "none", .8, C.deep, 1.1) +
+           path('M'+(cx-r*.72)+' '+(cy-r*.68)+' Q'+cx+' '+(cy-r*.3)+' '+(cx+r*.72)+' '+(cy-r*.68), "none", .7, C.white, 1.1);
+    for (var k=-2;k<=2;k++) out += circ(cx+k*r*.36, cy+r*.18, 1.3, C.deep, .75);
+  });
+  out += line(cx,64,cx,30,C.deep,2.2) + circ(cx,58,3.4,C.main) + circ(cx,27,1.8,C.deep);
+  /* 石库门（左前景） */
+  out += rect(118,128,44,58,C.wash,.96) + '<rect x="118" y="128" width="44" height="58" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    path('M114 130 Q140 112 166 130 L162 136 Q140 122 118 136 Z', C.deep) +
+    path('M128 186 v-34 a12 12 0 0 1 24 0 v34 Z', C.faint,1,C.deep,1.4) +
+    line(140,140,140,186,C.deep,1.4) + circ(136,166,1.8,C.main) + circ(144,166,1.8,C.main) +
+    lattice(124,134,10,14,C.mid) + lattice(146,134,10,14,C.mid);
+  out += tree(170,190,.72,.9);
+  out += seaWaves(190,34) + boat(252,206,.85);
+  return out;
+}
+function sceneBeijing(){
+  var C = ART, out = cloud(150,52,.95,.8) + cloud(246,70,.8,.65) + birds(262,48,.9,.6) + farMountains(158,30,.65);
+  /* 天坛祈年殿（右远景） */
+  var tx = 272;
+  out += rect(tx-24,158,48,10,C.wash,1) + rect(tx-18,148,36,10,C.faint,1);
+  out += path('M'+(tx-27)+' 148 Q'+tx+' 132 '+(tx+27)+' 148 Q'+tx+' 142 '+(tx-27)+' 148 Z', C.main,.95);
+  out += rect(tx-13,132,26,10,C.faint,1);
+  out += path('M'+(tx-21)+' 132 Q'+tx+' 118 '+(tx+21)+' 132 Q'+tx+' 127 '+(tx-21)+' 132 Z', C.deep,.95);
+  out += path('M'+(tx-14)+' 118 Q'+tx+' 104 '+(tx+14)+' 118 Q'+tx+' 113 '+(tx-14)+' 118 Z', C.deep);
+  out += circ(tx,102,2.6,C.main) + line(tx,104,tx,110,C.deep,1.6);
+  out += tree(238,176,.6,.75) + tree(306,178,.55,.7);
+  /* 故宫角楼（左中主角）+ 石基座 + 筒子河 */
+  out += rect(126,168,104,20,C.wash,1) + '<rect x="126" y="168" width="104" height="20" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  for (var i=0;i<7;i++) out += line(134+i*15,168,134+i*15,188,C.mid,1.1,.6);
+  out += pavilion(178,170,104,3,34);
+  out += pine(128,188,.95) + tree(232,190,.7,.9);
+  /* 胡同门楼（右前景） */
+  out += house(252,196,52,34,13) + lantern(258,176,.8);
+  out += seaWaves(192,32) + waterLines(196,2,false);
+  return out;
+}
+function sceneChengdu(){
+  var C = ART, out = cloud(238,50,.8,.6) + bamboo(292,196,128,1) + bamboo(132,196,96,.8);
+  /* 宽窄巷子青砖院落（左） */
+  out += rect(122,96,74,92,C.wash,.96) + '<rect x="122" y="96" width="74" height="92" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  for (var i=0;i<6;i++) out += line(122,110+i*13,196,110+i*13,C.pale,1,.65);
+  out += roof(159,98,96,22,C.deep) + lattice(134,116,30,44,C.deep);
+  out += rect(172,112,17,52,C.faint,1) + '<rect x="172" y="112" width="17" height="52" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>' +
+    '<text x="180.5" y="126" text-anchor="middle" font-size="10.5" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700"><tspan x="180.5" dy="0">宽</tspan><tspan x="180.5" dy="13">窄</tspan><tspan x="180.5" dy="13">巷</tspan><tspan x="180.5" dy="13">子</tspan></text>';
+  out += lantern(206,128,1) + house(212,188,44,40,14);
+  /* 熊猫坐竹椅喝盖碗茶（右前景主角） */
+  var px = 252, py = 150;
+  out += path('M'+(px-34)+' 196 q-6 -44 10 -58 M'+(px-30)+' 196 q14 4 30 2 M'+(px-34)+' 172 q26 10 52 2', "none", .95, C.deep, 2.4);
+  out += ell(px,py+22,27,30,C.white,1,C.deep,1.6);                 /* 身体 */
+  out += ell(px+2,py+30,16,19,C.faint,1);                            /* 肚皮 */
+  out += ell(px-19,py+44,13,9,C.deep,.96) + ell(px+23,py+44,13,9,C.deep,.96); /* 腿 */
+  out += circ(px,py-14,21,C.white,1,C.deep,1.6);                     /* 头 */
+  out += circ(px-16,py-30,7.5,C.deep) + circ(px+16,py-30,7.5,C.deep);/* 耳 */
+  out += ell(px-8,py-15,5,7,C.deep,.96) + ell(px+9,py-15,5,7,C.deep,.96); /* 眼圈 */
+  out += circ(px-8,py-16,1.7,C.white) + circ(px+9,py-16,1.7,C.white);
+  out += ell(px+1,py-7,3.4,2.4,C.deep) + path('M'+(px-4)+' '+(py-1)+' q5 4 10 0', "none", .9, C.deep, 1.4);
+  out += path('M'+(px-24)+' '+(py+8)+' q-12 16 -4 30 q10 4 16 -8 q2 -14 -4 -24 Z', C.deep,.96); /* 左臂 */
+  out += path('M'+(px+22)+' '+(py+4)+' q16 -2 20 -14 l8 4 q-4 16 -20 20 Z', C.deep,.96);       /* 右臂举碗 */
+  /* 盖碗茶 */
+  out += ell(px+40,py-16,10,3.4,C.white,1,C.deep,1.3) + path('M'+(px+31)+' '+(py-16)+' a9 7 0 0 0 18 0 Z', C.wash,1,C.deep,1.3) +
+    ell(px+40,py-20,7,2.6,C.main,.9) + circ(px+40,py-22.5,1.8,C.deep) +
+    path('M'+(px+36)+' '+(py-28)+' q3 -5 0 -9 M'+(px+44)+' '+(py-28)+' q3 -5 0 -9', "none", .8, C.mid, 1.5);
+  /* 小茶桌 + 茶壶 */
+  out += ell(292,196,24,6,C.wash,1,C.deep,1.3) + line(278,198,276,216,C.deep,2) + line(306,198,308,216,C.deep,2);
+  out += ell(288,188,9,7,C.white,1,C.deep,1.3) + path('M297 186 q8 -2 7 5 q-3 4 -8 2', "none", 1, C.deep, 1.6) +
+    path('M280 185 l-7 -3 l3 7 Z', C.main,.9) + circ(288,180,2,C.deep) + lotus(288,190,.34,.9);
+  out += path('M112 220 Q212 208 314 220 L314 228 L112 228 Z', C.wash,.9) + waterLines(214,1,true);
+  return out;
+}
+function sceneGuangzhou(){
+  var C = ART, out = cloud(148,56,.85,.7) + birds(262,52,.9,.6) + farMountains(160,26,.55);
+  /* 陈家祠屋脊（左） */
+  out += house(118,186,62,44,18);
+  out += path('M126 128 q6 -10 12 -2 q4 -9 10 -3 q5 -8 11 -1', "none", .95, C.main, 2.4);
+  out += circ(132,122,3,C.main) + circ(152,120,3,C.deep);
+  /* 小蛮腰（中）扭转格构 */
+  var cx = 222;
+  out += path('M'+(cx-17)+' 190 C'+(cx-8)+' 140 '+(cx-7)+' 100 '+(cx-11)+' 52 L'+(cx+11)+' 52 C'+(cx+7)+' 100 '+(cx+8)+' 140 '+(cx+17)+' 190 Z', C.faint,.95,C.deep,1.5);
+  for (var i=0;i<7;i++){
+    var t=i/6, yy=182-t*124, ww=16-Math.sin(t*Math.PI)*6.5;
+    out += ell(cx,yy,ww,3.6,"none",.85,C.mid,1.3);
+    if (i<6) out += line(cx-ww,yy,cx+ww-2,yy-20,C.mid,1.1,.65) + line(cx+ww,yy,cx-ww+2,yy-20,C.mid,1.1,.65);
+  }
+  out += ell(cx,50,12,4.5,C.main,.95) + line(cx,46,cx,34,C.deep,2) + circ(cx,32,2,C.main);
+  /* 骑楼拱廊（右前景） */
+  out += rect(258,116,52,72,C.wash,.96) + '<rect x="258" y="116" width="52" height="72" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    roof(284,118,64,14,C.deep) + lattice(266,126,15,20,C.main) + lattice(288,126,15,20,C.main);
+  [270,292].forEach(function(ax){ out += path('M'+(ax-8)+' 188 v-24 a8 10 0 0 1 16 0 v24 Z', C.paper,1,C.deep,1.4); });
+  /* 蒸笼茶盅 + 木棉 */
+  out += ell(150,198,17,5,C.wash,1,C.deep,1.3) + ell(150,190,15,4.6,C.faint,1,C.deep,1.2) + ell(150,183,12,4,C.white,1,C.deep,1.2) +
+    path('M144 174 q3 -5 0 -9 M154 174 q3 -5 0 -9', "none", .8, C.mid, 1.5);
+  out += tree(306,196,.62,.9) + circ(298,158,4,C.main,.9) + circ(312,166,3.4,C.deep,.9);
+  out += seaWaves(198,28);
+  return out;
+}
+function sceneXian(){
+  var C = ART, out = circ(282,54,13,C.wash,1,C.mid,1.4) + cloud(150,52,.85,.7) + farMountains(158,28,.6);
+  /* 大雁塔（中） */
+  out += squarePagoda(196,190,58,118,7);
+  out += pine(146,192,.9) + tree(248,192,.68,.88);
+  /* 钟楼（右） */
+  out += rect(262,158,44,32,C.wash,1) + '<rect x="262" y="158" width="44" height="32" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    path('M276 190 v-18 a8 9 0 0 1 16 0 v18 Z', C.paper,1,C.deep,1.4);
+  out += pavilion(284,160,52,2,26);
+  /* 城墙垛口（前景） */
+  out += rect(112,196,200,24,C.wash,.97) + line(112,196,312,196,C.deep,2);
+  for (var i=0;i<10;i++) out += rect(116+i*20,188,11,9,C.wash,1) + '<rect x="'+(116+i*20)+'" y="188" width="11" height="9" fill="none" stroke="'+C.deep+'" stroke-width="1.1"/>';
+  out += path('M196 220 v-16 a11 11 0 0 1 22 0 v16 Z', C.paper,1,C.deep,1.4);
+  out += lantern(140,182,.85) + lantern(288,182,.85);
+  return out;
+}
+function sceneSuzhou(){
+  var C = ART, out = cloud(248,50,.8,.65) + birds(150,54,.85,.55);
+  /* 虎丘塔（右，微倾） */
+  out += eavePagoda(272,186,44,104,7,-7);
+  out += tree(238,190,.66,.88);
+  /* 粉墙黛瓦 + 花窗（左） */
+  out += house(118,182,58,46,17) + lattice(150,146,18,24,C.deep);
+  /* 月洞门（中前景大圆框，框内太湖石与竹） */
+  out += rect(178,104,64,84,C.faint,.96) + '<rect x="178" y="104" width="64" height="84" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    roof(210,106,78,15,C.deep);
+  out += circ(210,148,27,C.paper,1,C.deep,2.2) + circ(210,148,23,"none",.8,C.mid,1.1);
+  out += path('M196 172 q-4 -22 6 -30 q4 -12 12 -8 q10 2 8 14 q8 8 2 24 Z', C.pale,.95,C.deep,1.3) +
+    circ(206,146,4,C.paper,1,C.mid,1.1) + circ(216,158,3,C.paper,1,C.mid,1.1);
+  out += bamboo(226,174,44,.62);
+  out += archBridge(128,196,86,20) + boat(258,208,.8);
+  out += seaWaves(200,26) + lotus(146,212,.55,.92);
+  return out;
+}
+function sceneHangzhou(){
+  var C = ART, out = cloud(156,50,.9,.75) + cloud(252,64,.75,.6) + farMountains(150,40,.75);
+  /* 雷峰塔（左山上） */
+  out += path('M104 190 Q140 128 184 190 Z', C.mid,.42);
+  out += eavePagoda(144,150,42,76,5,0);
+  out += pine(112,190,.85) + tree(182,192,.62,.88);
+  /* 断桥（中） */
+  out += archBridge(196,186,92,22);
+  out += pavilion(284,182,34,1,30);
+  /* 三潭印月 */
+  [168,212,256].forEach(function(x){
+    out += ell(x,206,10,3.4,C.wash,1,C.deep,1.1) +
+      path('M'+(x-6)+' 204 q6 -16 12 0 Z', C.pale,.95,C.deep,1.2) + circ(x,192,2.6,C.main) +
+      circ(x-3,200,1.4,C.deep,.8) + circ(x+3,200,1.4,C.deep,.8);
+  });
+  out += seaWaves(192,34) + lotus(140,214,.6,.94) + boat(292,212,.72);
+  /* 烟雨斜线 */
+  for (var i=0;i<7;i++) out += line(150+i*24,84+(i%2)*10,142+i*24,102+(i%2)*10,C.pale,1.4,.65);
+  return out;
+}
+function sceneChangsha(){
+  var C = ART, out = cloud(156,50,.85,.65) + farMountains(146,44,.8);
+  /* 岳麓书院门楼（左） */
+  out += house(118,184,64,48,18);
+  out += rect(140,146,20,26,C.faint,1) + '<rect x="140" y="146" width="20" height="26" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>' +
+    '<text x="150" y="158" text-anchor="middle" font-size="9.5" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700"><tspan x="150" dy="0">岳</tspan><tspan x="150" dy="11">麓</tspan></text>';
+  out += tree(196,190,.72,.9);
+  /* 橘子洲大桥 + 洲头（右） */
+  out += path('M196 196 Q258 178 316 194 L316 204 L196 204 Z', C.mid,.5);
+  out += line(188,172,316,164,C.deep,3);
+  [214,252,290].forEach(function(x){ out += rect(x,158,6,30,C.wash,1) + '<rect x="'+x+'" y="158" width="6" height="30" fill="none" stroke="'+C.deep+'" stroke-width="1.1"/>'; });
+  out += path('M190 170 L217 156 L255 168 L293 154 L316 162', "none", .85, C.mid, 1.5);
+  out += tree(268,196,.58,.9) + tree(298,198,.5,.85);
+  /* 夜市招牌（青花描边霓虹）+ 辣椒串 */
+  out += rect(122,196,34,20,C.white,.96,3) + '<rect x="122" y="196" width="34" height="20" rx="3" fill="none" stroke="'+C.mid+'" stroke-width="1.6"/>' +
+    '<text x="139" y="210" text-anchor="middle" font-size="11" fill="'+C.main+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">夜市</text>';
+  out += rect(164,200,28,17,C.white,.96,3) + '<rect x="164" y="200" width="28" height="17" rx="3" fill="none" stroke="'+C.deep+'" stroke-width="1.6"/>' +
+    '<text x="178" y="212.5" text-anchor="middle" font-size="10" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">湘辣</text>';
+  [206,218].forEach(function(x,i){
+    out += path('M'+x+' 196 q14 3 12 15 q-9 7 -22 -1 q13 -1 12 -9 q0 -4 -2 -5 Z', i?C.deep:C.main,.94) +
+      path('M'+x+' 196 q-1 -5 4 -7', "none", 1, C.deep, 2.4);
+  });
+  out += seaWaves(206,22);
+  return out;
+}
+function sceneWuhan(){
+  var C = ART, out = cloud(150,52,.85,.7) + birds(268,50,.9,.6) + farMountains(162,24,.5);
+  /* 黄鹤楼（左，五层飞檐） */
+  out += rect(122,182,76,12,C.wash,1) + pavilion(160,184,88,4,30);
+  /* 长江大桥桁架（右横贯） */
+  out += line(196,168,318,168,C.deep,3.4) + line(196,182,318,182,C.deep,2);
+  [216,262].forEach(function(x){ out += rect(x,128,7,60,C.wash,1) + '<rect x="'+x+'" y="128" width="7" height="60" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>'; });
+  out += path('M198 168 L219 132 L265 168 L288 140 L316 166 M219 168 L242 140 L265 168', "none", .9, C.mid, 1.7);
+  out += path('M206 188 q10 8 20 0 M252 188 q10 8 20 0', "none", .8, C.deep, 1.6);
+  /* 樱花枝（前景，淡分水花瓣） */
+  out += path('M310 96 q-26 6 -40 24 M296 106 q-16 2 -26 12', "none", .95, C.deep, 2.4);
+  [[272,118],[288,108],[302,100],[262,130],[284,124]].forEach(function(p){
+    for (var k=0;k<5;k++){ var a=k*Math.PI*2/5; out += ell(p[0]+Math.cos(a)*5,p[1]+Math.sin(a)*5,4.6,3.2,C.pale,.92); }
+    out += circ(p[0],p[1],1.8,C.main,.9);
+  });
+  out += seaWaves(194,32) + boat(238,210,.9);
+  return out;
+}
+function sceneXiamen(){
+  var C = ART, out = circ(150,56,12,C.wash,1,C.mid,1.3) + cloud(240,52,.85,.7) + birds(272,76,1,.65);
+  /* 日光岩（左巨岩 + 亭） */
+  out += path('M112 192 q-4 -52 26 -76 q16 -20 34 -8 q20 10 16 44 q10 22 2 40 Z', C.pale,.9,C.deep,1.5) +
+    path('M132 150 q14 -8 26 0 M126 172 q18 -8 36 0', "none", .7, C.mid, 1.4);
+  out += pavilion(152,116,40,1,30);
+  /* 菽庄花园桥亭 + 小楼（右） */
+  out += archBridge(212,190,76,18);
+  out += pavilion(292,186,38,2,26);
+  out += house(216,168,42,34,13);
+  /* 三角梅藤蔓 */
+  out += path('M196 196 q6 -34 24 -48', "none", .9, C.deep, 2);
+  [[208,168],[220,154],[232,146],[200,182]].forEach(function(p){
+    for (var k=0;k<3;k++){ var a=k*Math.PI*2/3; out += ell(p[0]+Math.cos(a)*4.4,p[1]+Math.sin(a)*4.4,4.4,3,C.mid,.92); }
+    out += circ(p[0],p[1],1.5,C.white,.95);
+  });
+  /* 帆船 + 邮戳 */
+  out += path('M252 210 l0 -26 l16 22 Z', C.white,.96,C.deep,1.3) + path('M250 210 l0 -20 l-12 16 Z', C.wash,.96,C.deep,1.2) +
+    path('M234 214 q18 8 38 0 l-5 6 l-28 0 Z', C.deep,.94);
+  out += circ(300,84,15,"none",.85,C.main,1.6) + circ(300,84,11,"none",.7,C.mid,1) +
+    '<text x="300" y="88" text-anchor="middle" font-size="9" fill="'+C.main+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">厦门</text>';
+  out += seaWaves(196,30);
+  return out;
+}
+function sceneDali(){
+  var C = ART, out = cloud(150,50,.9,.75) + cloud(258,62,.75,.6);
+  /* 苍山雪线 */
+  out += path('M96 168 L150 92 L188 134 L226 84 L322 168 Z', C.pale,.75) +
+    path('M138 108 L150 92 L163 108 L156 112 L150 106 L144 112 Z', C.white,.98) +
+    path('M212 102 L226 84 L241 102 L233 107 L226 100 L219 107 Z', C.white,.98) +
+    path('M96 168 L168 122 L226 152 L322 168 Z', C.mid,.35);
+  /* 三塔 */
+  out += eavePagoda(196,196,34,104,9,0);
+  out += eavePagoda(158,196,22,62,7,0) + eavePagoda(234,196,22,62,7,0);
+  out += tree(132,198,.6,.88) + tree(262,198,.6,.88);
+  /* 扎染布（前景纹样） */
+  out += path('M112 202 q22 -8 44 0 l0 20 q-22 -8 -44 0 Z', C.mid,.85) +
+    circ(126,210,6,"none",.95,C.white,1.6) + circ(126,210,2.4,C.white,.95) +
+    circ(144,208,4.4,"none",.9,C.white,1.3) +
+    path('M112 216 q22 -8 44 0', "none", .9, C.white, 1.4);
+  out += seaWaves(196,30) + boat(282,212,.78);
+  return out;
+}
+function sceneXinjiang(){
+  var C = ART, out = circ(282,52,13,C.wash,1,C.mid,1.3) + cloud(152,54,.8,.65);
+  /* 沙丘 */
+  out += path('M96 176 Q170 138 240 166 Q292 148 322 168 L322 196 L96 196 Z', C.wash,.9) +
+    path('M110 182 Q180 152 250 176', "none", .7, C.pale, 2);
+  /* 喀什古城土拱门巷 */
+  function adobe(x,y,w,h){
+    var o = rect(x,y-h,w,h,C.faint,.97) + '<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+    o += path('M'+(x+w*.3)+' '+y+' v'+(-h*.5)+' a'+(w*.2)+' '+(w*.24)+' 0 0 1 '+(w*.4)+' 0 v'+(h*.5)+' Z', C.wash,1,C.deep,1.3);
+    o += lattice(x+w*.14,y-h*.86,w*.24,h*.24,C.mid) + lattice(x+w*.62,y-h*.86,w*.24,h*.24,C.mid);
+    o += line(x-3,y-h,x+w+3,y-h,C.deep,2.6);
+    return o;
+  }
+  out += adobe(116,192,58,72) + adobe(238,192,62,84);
+  /* 中央穹顶清真寺式建筑 */
+  out += rect(182,140,52,52,C.wash,.97) + '<rect x="182" y="140" width="52" height="52" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    path('M186 140 a22 24 0 0 1 44 0 Z', C.main,.95) + line(208,116,208,104,C.deep,2) + circ(208,102,2.6,C.main) +
+    path('M196 192 v-30 a12 14 0 0 1 24 0 v30 Z', C.paper,1,C.deep,1.4);
+  /* 葡萄架（前景） */
+  out += line(128,220,128,196,C.deep,2.4) + line(292,220,292,196,C.deep,2.4) +
+    path('M120 198 Q210 182 300 198', "none", .95, C.deep, 2.2);
+  [150,186,222,258].forEach(function(x){
+    out += path('M'+x+' 194 q10 -8 18 -2 q-8 8 -18 2 Z', C.mid,.9);
+    [[0,8],[-5,14],[5,14],[0,20]].forEach(function(o){ out += circ(x+o[0],196+o[1],4,C.main,.92); });
+    out += circ(x-1.4,202,1.3,C.white,.9);
+  });
+  /* 艾德莱斯纹带 */
+  for (var i=0;i<9;i++){
+    var x = 116 + i*22;
+    out += path('M'+x+' 226 l11 -9 l11 9 l-11 0 Z', i%2?C.mid:C.deep,.92);
+  }
+  return out;
+}
+function sceneLhasa(){
+  var C = ART, out = cloud(150,48,.85,.7) + birds(268,54,.9,.6);
+  /* 雪山 */
+  out += path('M96 164 L158 84 L204 132 L248 76 L322 164 Z', C.pale,.8) +
+    path('M144 102 L158 84 L173 102 L165 107 L158 100 L151 107 Z', C.white,.98) +
+    path('M232 96 L248 76 L265 96 L256 101 L248 94 L240 101 Z', C.white,.98);
+  /* 布达拉宫：红山台基 + 白宫红宫（青花分水）+ 金顶 */
+  out += path('M128 198 L152 150 L272 150 L296 198 Z', C.mid,.5);
+  out += path('M142 192 L158 138 L196 138 L192 192 Z', C.faint,.98,C.deep,1.4);   /* 白宫 */
+  out += path('M192 192 L196 118 L244 118 L248 192 Z', "#EBC4AE",.9,C.deep,1.4);    /* 红宫 */
+  out += path('M244 192 L248 138 L272 138 L282 192 Z', C.wash,.98,C.deep,1.4);
+  [206,224].forEach(function(x){ out += roof(x,120,30,11,C.deep); });
+  out += roof(220,104,36,12,C.deep) + rect(206,104,28,14,"#EBC4AE",.9);
+  for (var r=0;r<4;r++) for (var i=0;i<3;i++){
+    out += rect(156+i*12,148+r*11,6,7,C.deep,.85);
+    out += rect(252+i*9,148+r*11,5,7,C.deep,.8);
+  }
+  for (var r2=0;r2<5;r2++) for (var j=0;j<3;j++) out += rect(204+j*13,128+r2*12,6.5,7.5,C.white,.92);
+  out += path('M212 192 v-14 a8 9 0 0 1 16 0 v14 Z', C.deep,.95);
+  /* 经幡串（分水五档） */
+  function flags(x0,y0,x1,y1,n){
+    var o = path('M'+x0+' '+y0+' Q'+((x0+x1)/2)+' '+(Math.max(y0,y1)+16)+' '+x1+' '+y1, "none", .9, C.deep, 1.3);
+    var cols = [C.deep,C.white,C.mid,C.pale,C.main];
+    for (var i=0;i<n;i++){
+      var t=(i+.5)/n, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*13;
+      o += path('M'+f(x-6)+' '+f(y)+' h12 l-6 11 Z', cols[i%5], .96, C.deep, .6);
+    }
+    return o;
+  }
+  out += flags(112,120,196,104,7) + flags(244,104,312,124,6);
+  out += path('M96 214 Q212 200 322 214 L322 228 L96 228 Z', C.wash,.92) + waterLines(212,2,true);
+  return out;
+}
+function sceneHohhot(){
+  var C = ART, out = circ(286,52,12,C.wash,1,C.mid,1.3) + cloud(152,54,.95,.75) + cloud(238,42,.7,.6) + birds(196,66,.9,.55);
+  /* 草原丘陵 */
+  out += path('M96 188 Q160 150 232 172 Q286 152 322 176 L322 228 L96 228 Z', C.pale,.65) +
+    path('M96 204 Q180 176 322 200 L322 228 L96 228 Z', C.mid,.42);
+  /* 大召寺（左） */
+  out += rect(120,150,66,42,C.faint,.97) + '<rect x="120" y="150" width="66" height="42" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    roof(153,152,84,20,C.deep) + roof(153,128,56,15,C.main) +
+    path('M142 192 v-26 a11 12 0 0 1 22 0 v26 Z', C.wash,1,C.deep,1.4) +
+    lattice(126,160,13,18,C.mid) + lattice(168,160,13,18,C.mid) + circ(153,112,3,C.main);
+  /* 蒙古包（右前景） */
+  var gx = 262, gy = 202;
+  out += path('M'+(gx-40)+' '+gy+' a40 30 0 0 1 80 0 Z', C.white,.98,C.deep,1.5) +
+    path('M'+(gx-40)+' '+gy+' Q'+gx+' '+(gy-16)+' '+(gx+40)+' '+gy, "none", .8, C.mid, 1.3) +
+    ell(gx,gy-30,9,4,C.main,.95) + line(gx,gy-34,gx,gy-42,C.deep,1.8) + circ(gx,gy-44,2,C.main) +
+    rect(gx-9,gy-24,18,24,C.wash,1) + '<rect x="'+(gx-9)+'" y="'+(gy-24)+'" width="18" height="24" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    circ(gx,gy-12,4,"none",.9,C.main,1.3);
+  /* 羊群 + 勒勒车轮 */
+  [[150,210],[176,216],[206,208]].forEach(function(p){
+    out += ell(p[0],p[1],10,6.5,C.white,.97,C.deep,1.1) + circ(p[0]+10,p[1]-3,3.4,C.deep,.9) +
+      line(p[0]-5,p[1]+6,p[0]-5,p[1]+11,C.deep,1.4) + line(p[0]+5,p[1]+6,p[0]+5,p[1]+11,C.deep,1.4);
+  });
+  out += circ(118,214,9,"none",.95,C.deep,1.8) + circ(118,214,2.4,C.main) +
+    line(118,205,118,223,C.deep,1.2) + line(109,214,127,214,C.deep,1.2);
+  return out;
+}
+function sceneHarbin(){
+  var C = ART, out = cloud(150,50,.8,.6) + farMountains(166,22,.45);
+  /* 圣索菲亚教堂：洋葱顶 + 钟楼 */
+  var cx = 178;
+  out += rect(cx-42,150,84,44,C.wash,.97) + '<rect x="'+(cx-42)+'" y="150" width="84" height="44" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  [cx-28,cx,cx+28].forEach(function(x){ out += path('M'+(x-8)+' 194 v-28 a8 10 0 0 1 16 0 v28 Z', C.faint,1,C.deep,1.3); });
+  out += rect(cx-26,122,52,30,C.faint,.97) + '<rect x="'+(cx-26)+'" y="122" width="52" height="30" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+  function onion(x,y,s){
+    return path('M'+x+' '+(y-34*s)+' C'+(x+13*s)+' '+(y-20*s)+' '+(x+15*s)+' '+(y-6*s)+' '+(x+9*s)+' '+y+
+      ' L'+(x-9*s)+' '+y+' C'+(x-15*s)+' '+(y-6*s)+' '+(x-13*s)+' '+(y-20*s)+' '+x+' '+(y-34*s)+' Z', C.main,.96,C.deep,1.3) +
+      line(x,y-34*s,x,y-44*s,C.deep,1.8) + circ(x,y-46*s,2.2*s,C.deep) +
+      path('M'+(x-8*s)+' '+(y-8*s)+' Q'+x+' '+(y-16*s)+' '+(x+8*s)+' '+(y-8*s), "none", .8, C.white, 1.2);
+  }
+  out += onion(cx,124,1.25) + onion(cx-40,152,.72) + onion(cx+40,152,.72);
+  /* 冰堡（右，半透明冰蓝） */
+  out += rect(252,148,52,46,C.pale,.55) + '<rect x="252" y="148" width="52" height="46" fill="none" stroke="'+C.mid+'" stroke-width="1.4"/>' +
+    rect(246,116,20,78,C.pale,.5) + path('M244 118 L256 96 L268 118 Z', C.mid,.85) +
+    rect(290,124,18,70,C.pale,.5) + path('M288 126 L299 106 L310 126 Z', C.main,.85) +
+    path('M268 194 v-22 a10 11 0 0 1 20 0 v22 Z', C.white,.85,C.mid,1.3) + circ(278,158,5,C.white,.9,C.mid,1.2);
+  /* 雪花 + 面包石街 */
+  [[132,72],[226,58],[300,72],[258,92],[120,110]].forEach(function(p){
+    out += '<g stroke="'+C.mid+'" stroke-width="1.5" stroke-linecap="round" opacity=".9">' +
+      line(p[0]-6,p[1],p[0]+6,p[1],C.mid,1.5) + line(p[0],p[1]-6,p[0],p[1]+6,C.mid,1.5) +
+      line(p[0]-4.2,p[1]-4.2,p[0]+4.2,p[1]+4.2,C.mid,1.3) + line(p[0]+4.2,p[1]-4.2,p[0]-4.2,p[1]+4.2,C.mid,1.3) + '</g>';
+  });
+  out += rect(104,196,214,30,C.faint,.95);
+  for (var i=0;i<8;i++) out += ell(122+i*26,206+(i%2)*9,11,5,"none",.7,C.pale,1.3);
+  out += lantern(132,182,.8) + lantern(236,186,.75);
+  return out;
+}
+function sceneQingdao(){
+  var C = ART, out = circ(148,54,12,C.wash,1,C.mid,1.3) + cloud(244,50,.85,.7) + birds(272,80,1.05,.7);
+  /* 红瓦绿树老城（左山坡，青花深蓝瓦） */
+  out += path('M96 196 Q150 138 214 168 L214 196 Z', C.pale,.55);
+  out += house(116,178,44,36,15) + house(158,162,40,32,14) + house(132,146,36,28,12);
+  out += tree(206,186,.66,.9) + tree(112,196,.58,.88);
+  /* 栈桥 + 回澜阁（右入海） */
+  out += path('M196 196 L318 188 L318 196 L196 204 Z', C.wash,.97,C.deep,1.3);
+  for (var i=0;i<6;i++) out += line(208+i*19,200-i*1.2,208+i*19,212-i*1.2,C.deep,2,.85);
+  out += pavilion(292,190,46,2,28);
+  /* 帆船 */
+  out += path('M238 176 l0 -30 l18 26 Z', C.white,.97,C.deep,1.3) + path('M236 176 l0 -22 l-13 18 Z', C.wash,.97,C.deep,1.2) +
+    path('M218 180 q20 9 42 0 l-6 7 l-30 0 Z', C.deep,.94);
+  out += seaWaves(198,30);
+  return out;
+}
+function sceneJingdezhen(){
+  var C = ART, out = cloud(152,52,.85,.7) + farMountains(164,30,.6);
+  /* 龙窑 + 烟囱（背景） */
+  out += path('M112 192 Q170 158 238 178 L238 194 L112 194 Z', C.wash,.97,C.deep,1.4) +
+    path('M124 186 Q176 160 228 180', "none", .8, C.mid, 1.5);
+  [150,182,212].forEach(function(x,i){ out += circ(x,182-i*3,3.4,C.main,.85); });
+  out += rect(262,104,13,88,C.faint,.97) + '<rect x="262" y="104" width="13" height="88" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    rect(292,122,11,70,C.wash,.97) + '<rect x="292" y="122" width="11" height="70" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>' +
+    cloud(252,88,.62,.65) + cloud(292,108,.55,.6);
+  out += house(112,192,44,34,13);
+  /* 青花大瓶（前景主角） */
+  var vx = 196;
+  out += path('M'+(vx-13)+' 84 h26 l-3 14 q26 10 24 44 q-2 40 -34 40 q-32 0 -34 -40 q-2 -34 24 -44 Z', C.white,.99,C.deep,1.7);
+  out += ell(vx,84,13,3.6,C.wash,1,C.deep,1.3);
+  out += path('M'+(vx-24)+' 118 q12 -12 24 0 t24 0', "none", .95, C.main, 2.2) +
+    path('M'+(vx-27)+' 158 q13 -12 27 0 t27 0', "none", .95, C.main, 2.2);
+  out += lotus(vx,146,.85,.97) + vine(vx-30,168,.55,false) + vine(vx+30,168,.55,true);
+  out += ell(vx,184,20,4.6,C.wash,1,C.deep,1.2);
+  /* 拉坯轮 + 小瓷器 */
+  out += ell(268,206,20,5,C.wash,1,C.deep,1.3) + line(268,208,268,220,C.deep,2.4) +
+    path('M258 204 q2 -14 10 -14 q8 0 10 14 Z', C.faint,1,C.deep,1.3);
+  out += path('M126 220 q22 -8 44 0 M250 224 q30 -8 60 0', "none", .7, C.pale, 2);
+  return out;
+}
+function sceneHuizhou(){
+  var C = ART, out = cloud(248,50,.85,.7) + birds(150,56,.85,.55);
+  /* 水墨远山 */
+  out += path('M96 156 L156 92 L204 132 L252 88 L322 156 Z', C.pale,.55) +
+    path('M96 166 L172 116 L238 150 L322 122 L322 170 L96 170 Z', C.mid,.32);
+  /* 马头墙民居群 */
+  function matou(x,y,w,h){
+    var o = rect(x,y-h,w,h,C.white,.98) + '<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="none" stroke="'+C.deep+'" stroke-width="1.3"/>';
+    o += path('M'+(x-3)+' '+(y-h)+' h'+(w*.34)+' v-9 h'+(w*.3)+' v-9 h'+(w*.36)+' l3 6 h'+(-w*.34)+' v9 h'+(-w*.3)+' v9 h'+(-w*.36)+' Z', C.deep,.96);
+    o += lattice(x+w*.16,y-h*.66,w*.26,h*.34,C.mid) +
+      path('M'+(x+w*.56)+' '+y+' v'+(-h*.46)+' a'+(w*.12)+' '+(w*.12)+' 0 0 1 '+(w*.24)+' 0 v'+(h*.46)+' Z', C.wash,1,C.deep,1.3);
+    return o;
+  }
+  out += matou(118,190,58,52) + matou(184,190,52,42) + matou(242,190,56,58);
+  out += tree(176,194,.6,.88);
+  /* 月沼倒影 + 水口拱桥 + 油菜花（青花点） */
+  out += archBridge(150,202,74,16);
+  out += seaWaves(198,28);
+  for (var i=0;i<12;i++) out += circ(116+i*17+(i%3)*4, 216+(i%2)*6, 2.2, i%2?C.mid:C.main, .9);
+  out += path('M112 210 q14 -10 26 -2 M282 208 q14 -9 26 -2', "none", .8, C.mid, 1.6);
+  return out;
+}
+var CITY_SCENES = {
+  skyline:sceneShanghai, palace:sceneBeijing, tea:sceneChengdu, dimsum:sceneGuangzhou,
+  pagoda:sceneXian, moongate:sceneSuzhou, lake:sceneHangzhou, chili:sceneChangsha,
+  bridge:sceneWuhan, lighthouse:sceneXiamen, mountainlake:sceneDali, bazaar:sceneXinjiang,
+  flags:sceneLhasa, yurt:sceneHohhot, ice:sceneHarbin, redroof:sceneQingdao,
+  vase:sceneJingdezhen, huizhou:sceneHuizhou
+};
+
+/* 藏彩蛋：每城 2–3 个本地小物，藏在开光前景角落，淡彩点缀 */
+function eggCluster(s){
+  var C = ART;
+  function flower(x,y,c,sc){
+    var o = "", k;
+    for (k=0;k<5;k++){ var a=k*Math.PI*2/5 - Math.PI/2;
+      o += ell(x+Math.cos(a)*4.4*sc, y+Math.sin(a)*4.4*sc, 4*sc, 2.8*sc, c, .92); }
+    return o + circ(x,y,1.9*sc,C.yellow,.95);
+  }
+  function bowl(x,y,c){
+    return path('M'+(x-10)+' '+y+' a10 7.5 0 0 0 20 0 Z', C.white,.97,C.deep,1.2) +
+      ell(x,y,10,2.8,c,.9) + line(x-6,y+8,x+6,y+8,C.deep,1.4);
+  }
+  function steamer(x,y){
+    return ell(x,y,13,4.4,"#EAD9BC",.97,C.ochre,1.2) + ell(x,y-5,11,3.8,"#F2E4C8",.97,C.ochre,1.1) +
+      circ(x-4,y-8,3.2,C.white,.97,C.ochre,.9) + circ(x+4,y-8,3.2,C.white,.97,C.ochre,.9) +
+      path('M'+(x-3)+' '+(y-14)+' q2 -4 0 -7 M'+(x+4)+' '+(y-14)+' q2 -4 0 -7', "none", .8, C.mid, 1.3);
+  }
+  var g = ell(146,219,34,7,C.white,.55); /* 前景小地面，彩蛋落点 */
+  switch(s.id){
+    case "S29": /* 白玉兰 / 生煎 / 电车 */
+      g += flower(128,202,"#F6E3E0",1.15) + flower(140,194,"#FFFFFF",.9) +
+        line(132,208,128,220,C.green,1.8) + steamer(154,212) +
+        rect(166,198,26,15,C.pale,.95,3) + '<rect x="166" y="198" width="26" height="15" rx="3" fill="none" stroke="'+C.deep+'" stroke-width="1.2"/>' +
+        lattice(169,201,8,7,C.main) + lattice(180,201,8,7,C.main) +
+        circ(172,215,2.6,C.deep) + circ(187,215,2.6,C.deep) + line(164,218,196,218,C.mid,1.4,.8);
+      break;
+    case "S30": /* 雨燕 / 糖葫芦 / 布鞋 */
+      g += path('M262 66 q14 -12 26 -12 q-6 8 -14 12 q10 1 16 6 q-14 3 -24 -2 q-8 6 -16 6 q6 -6 12 -10 Z', C.deep,.9) +
+        circ(272,62,1.6,C.white) +
+        line(138,222,146,196,C.ochre,1.8) +
+        [0,1,2,3].map(function(i){ return circ(145-i*1.6,200+i*6,3.6,C.redSoft,.95); }).join("") +
+        path('M156 216 q12 -7 20 -2 q3 4 -3 6 l-15 1 q-5 -1 -2 -5 Z', C.mid,.9) +
+        path('M160 212 q8 -4 14 -1', "none", .9, C.white, 1.4);
+      break;
+    case "S31": /* 掏耳朵（熊猫盖碗茶已在主景） */
+      g += line(128,220,150,198,C.ochre,1.8) + circ(152,196,3.4,C.white,.95,C.ochre,1) +
+        path('M158 210 q10 -12 20 -10 q-2 10 -12 13 Z', C.green,.85) + flower(134,206,C.pink,.9);
+      break;
+    case "S32": /* 虾饺 / 木棉 */
+      g += steamer(140,214) +
+        path('M162 208 q7 -8 15 -3 q-3 7 -11 7 q-5 0 -4 -4 Z', "#F6DDD8",.97,C.ochre,1.1) +
+        path('M166 204 q4 3 8 2', "none", .9, C.redSoft, 1.4) + flower(186,202,C.redSoft,1.1);
+      break;
+    case "S33": /* 肉夹馍 / 兵马俑藏砖 */
+      g += ell(138,210,12,8,"#EAD9BC",.97,C.ochre,1.2) + path('M127 208 q11 6 22 0', "none", .95, C.ochre, 2) +
+        ell(138,209,9,3.4,"#C98F66",.9) +
+        rect(160,196,17,24,"#D8C6B2",.97,2) + '<rect x="160" y="196" width="17" height="24" rx="2" fill="none" stroke="'+C.ochre+'" stroke-width="1.2"/>' +
+        circ(168.5,205,4.6,"none",.95,C.deep,1.2) + circ(166.8,204,1,C.deep) + circ(170.2,204,1,C.deep) +
+        path('M165 210 q3.5 2.4 7 0 M162 216 h13', "none", .9, C.deep, 1.2);
+      break;
+    case "S34": /* 评弹琵琶 / 桂花糕 */
+      g += ell(138,210,9,12,"#EAD9BC",.97,C.ochre,1.2) + line(142,200,152,186,C.deep,2.2) +
+        circ(138,208,3,"none",.9,C.ochre,1.2) +
+        rect(160,206,18,11,"#F6E8C8",.97,2) + flower(166,210,C.yellow,.62) + flower(173,212,C.yellow,.55);
+      break;
+    case "S35": /* 龙井 / 小伞 */
+      g += bowl(138,212,C.green) + path('M132 206 q3 -6 8 -7 q1 6 -4 9 Z', C.green,.9) +
+        path('M158 204 a15 10 0 0 1 30 0 Z', C.pink,.92,C.deep,1.1) + line(173,204,173,220,C.deep,1.8) +
+        path('M173 220 q0 4 -5 4', "none", .95, C.deep, 1.6);
+      break;
+    case "S36": /* 臭豆腐 / 辣椒 */
+      g += rect(124,206,20,13,"#4A4238",.92,2) + rect(128,201,13,9,"#5A5044",.92,2) +
+        circ(132,205,1.4,C.green) + circ(138,210,1.4,C.green) +
+        path('M158 200 q16 2 15 14 q-9 7 -22 -1 q14 -1 13 -8 q0 -4 -6 -5 Z', C.redSoft,.95) +
+        path('M158 200 q-1 -5 4 -7', "none", 1, C.green, 2.4);
+      break;
+    case "S37": /* 热干面 / 樱花 */
+      g += bowl(140,212,"#E8C87A") +
+        path('M132 206 q4 -8 9 -2 M141 205 q4 -9 9 -3', "none", .95, C.ochre, 1.7) +
+        flower(170,202,C.pink,1.05) + flower(184,210,"#F6DDD8",.85);
+      break;
+    case "S38": /* 三角梅 / 沙茶面 */
+      g += flower(130,204,C.redSoft,1) + flower(143,197,C.pink,.9) + flower(140,211,"#E58AA5",.85) +
+        bowl(170,212,"#D9A679") + path('M163 206 q4 -7 9 -2', "none", .95, C.ochre, 1.6);
+      break;
+    case "S39": /* 扎染 / 风花雪月藏字 */
+      g += circ(136,208,10,"none",.95,C.main,1.8) + circ(136,208,5.5,"none",.9,C.mid,1.5) + circ(136,208,1.8,C.main) +
+        '<text x="158" y="200" font-size="9.5" fill="'+C.deep+'" font-family="STKaiti,KaiTi,Songti SC,serif" font-weight="700">' +
+        '<tspan x="158" dy="0">风</tspan><tspan x="170" dy="0">花</tspan><tspan x="158" dy="12">雪</tspan><tspan x="170" dy="0">月</tspan></text>';
+      break;
+    case "S40": /* 葡萄 / 馕 */
+      g += [[140,202],[132,209],[148,209],[140,216]].map(function(p){ return circ(p[0],p[1],5,C.mid,.9); }).join("") +
+        path('M140 197 q8 -7 15 -3 q-6 7 -15 3 Z', C.green,.9) +
+        ell(172,211,13,9,"#EAD9BC",.97,C.ochre,1.2) + ell(172,211,6,4,"#F2E4C8",.97,C.ochre,1) +
+        circ(164,207,1.2,C.ochre) + circ(180,215,1.2,C.ochre);
+      break;
+    case "S41": /* 转经筒 / 酥油茶 */
+      g += rect(128,198,15,20,C.yellow,.92,3) + '<rect x="128" y="198" width="15" height="20" rx="3" fill="none" stroke="'+C.ochre+'" stroke-width="1.2"/>' +
+        path('M131 204 h9 M131 209 h9 M131 214 h9', "none", .9, C.ochre, 1.3) +
+        line(135.5,218,135.5,224,C.deep,1.8) + bowl(166,212,"#E8C87A");
+      break;
+    case "S42": /* 马头琴 / 奶茶 */
+      g += path('M132 220 l6 -22 M138 198 q8 -8 14 -6 q-4 7 -11 8', "none", .95, C.ochre, 2.2) +
+        path('M128 220 q2 -12 12 -13 q9 1 8 10 q-1 8 -10 8 q-9 0 -10 -5 Z', "#E3B08F",.95,C.ochre,1.2) +
+        bowl(170,212,"#F2E4C8");
+      break;
+    case "S43": /* 冰棍 / 雪人 */
+      g += rect(130,196,11,19,C.pink,.95,5) + line(135.5,215,135.5,223,C.ochre,2.4) +
+        circ(166,216,9,C.white,.98,C.mid,1.2) + circ(166,203,6.5,C.white,.98,C.mid,1.2) +
+        circ(164,202,1.1,C.deep) + circ(168.5,202,1.1,C.deep) +
+        path('M166 205 l6 1.6 l-6 1.6 Z', C.ochre,.95) + rect(160,196,12,3.4,C.redSoft,.92,1.6);
+      break;
+    case "S44": /* 啤酒 / 蛤蜊 */
+      g += rect(128,200,15,19,"#F2D492",.95,2) + '<rect x="128" y="200" width="15" height="19" rx="2" fill="none" stroke="'+C.ochre+'" stroke-width="1.2"/>' +
+        ell(135.5,200,8.5,3.6,C.white,.98) + path('M143 205 q8 1 6 7 q-2 5 -6 4', "none", .95, C.ochre, 1.8) +
+        path('M158 216 a12 9 0 0 1 24 0 Z', C.pale,.95,C.deep,1.2) +
+        path('M163 216 a7 5.5 0 0 1 14 0 M168 216 a3.4 2.8 0 0 1 6.8 0', "none", .9, C.mid, 1.2);
+      break;
+    case "S45": /* 拉坯 / 窑火 */
+      g += ell(138,218,15,4,C.wash,1,C.deep,1.2) + path('M129 216 q1 -13 9 -13 q8 0 9 13 Z', "#EAD9BC",.97,C.ochre,1.2) +
+        path('M166 220 q-7 -10 0 -18 q1 6 5 8 q6 -8 4 -15 q10 9 6 19 q-3 8 -9 8 q-4 0 -6 -2 Z', "#E8A87A",.92) +
+        path('M170 218 q-3 -6 2 -10 q4 4 2 9 q-2 3 -4 1 Z', C.yellow,.95);
+      break;
+    case "S46": /* 毛豆腐 / 油菜花 */
+      g += rect(124,208,15,11,"#EFE6D2",.97,2) + rect(141,208,15,11,"#EFE6D2",.97,2) +
+        path('M127 208 q3 -5 7 -3 M144 208 q3 -5 7 -3', "none", .9, C.white, 2) +
+        line(172,222,172,206,C.green,1.8) + flower(172,202,C.yellow,1) + flower(184,208,C.yellow,.8);
+      break;
+    default:
+      g = "";
+  }
+  return g;
+}
+
+/* 青花斗彩海报：回纹边 + 书法题字 + 开光地标 + 缠枝莲 + 红印 */
+function cityArtSVG(s, par){
+  var C = artColors(s); ART = C;
+  var m = CITY_META[s.id] || {};
+  var uid = "ca" + (++artUid);
+  var scene = (CITY_SCENES[s.motif] || sceneHuizhou)();
+  var nameChars = s.city.split("").map(function(ch,i){
+    return '<tspan x="46" dy="' + (i===0?0:34) + '">' + esc(ch) + '</tspan>';
+  }).join("");
+  var subChars = (m.sub || "").split("").map(function(ch,i){
+    return '<tspan x="76" dy="' + (i===0?0:13.5) + '">' + esc(ch) + '</tspan>';
+  }).join("");
+  return '<svg viewBox="0 0 360 240" preserveAspectRatio="' + (par || "xMidYMid slice") + '" role="img" aria-label="' +
+    esc(s.city + "青花瓷地标插画：" + (m.landmark || "")) + '" style="width:100%;height:100%;display:block">' +
+    '<defs>' +
+      '<linearGradient id="'+uid+'p" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#FFFEF9"/><stop offset=".55" stop-color="'+C.paper+'"/><stop offset="1" stop-color="#EFE8D8"/></linearGradient>' +
+      '<linearGradient id="'+uid+'g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '<clipPath id="'+uid+'c"><path d="'+ARCH_D+'"/></clipPath>' +
+    '</defs>' +
+    rect(0,0,360,240,'url(#'+uid+'p)',1) +
+    /* 釉面开片纹 */
+    '<g stroke="'+C.pale+'" stroke-width=".7" opacity=".35" fill="none">' +
+      path('M30 200 l26 -14 l18 10 M300 34 l22 12 l-8 16 M84 34 l14 18 l-10 14',"none") + '</g>' +
+    '<g clip-path="url(#'+uid+'c)">' +
+      rect(104,10,216,216,C.faint,.9) + ell(268,58,58,20,C.pink,.32) + ell(238,86,70,16,"#F3E2C2",.4) + scene + eggCluster(s) +
+      rect(104,10,216,216,'url(#'+uid+'g)',.55) +
+    '</g>' +
+    archFrame() +
+    '<text x="46" y="62" text-anchor="middle" font-size="33" fill="'+C.ink+'" font-family="STKaiti,KaiTi,Songti SC,Noto Serif SC,serif" font-weight="700" letter-spacing="2">' + nameChars + '</text>' +
+    line(64,34,64,118,C.mid,1,.75) +
+    '<text x="76" y="46" text-anchor="middle" font-size="10.5" fill="'+C.main+'" font-family="STKaiti,KaiTi,Songti SC,serif">' + subChars + '</text>' +
+    sealStamp(46, 206, s.city.charAt(0), 1) +
+    lotus(52, 168, .8, .95) + vine(24, 228, .72, false) +
+    fretBorder() +
+    rect(0,0,360,240,'url(#'+uid+'g)',.5) +
+  '</svg>';
+}
+function cityMotif(s,p,width){
+  if (!s.motif) return "";
+  var h = Math.round((width || 150) * 0.62);
+  return '<div style="position:relative;margin:6px 8px 0;height:' + h + 'px;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid #1D4E9E33;background:#FAF6EE">' +
+    cityArtSVG(s) + '</div>';
+}
+function schoolLineHTML(s){
+  if (!s.school) return "";
+  return '<div class="school-line"><span class="seal-dot" aria-hidden="true">' + esc(s.city.charAt(0)) + '</span>' +
+    '<span>' + esc(s.school) + ' · ' + esc(s.landmark) + '</span></div>';
+}
+
+/* ── 样机增强：状态栏电量 + 底部导航（覆盖旧版 phoneMockup） ── */
+function statusBar(p){
+  var bars = [3,5,7,9].map(function(h){
+    return '<span style="width:2.5px;height:' + h + 'px;border-radius:1px;background:' + p.ink + ';opacity:.85"></span>';
+  }).join("");
+  return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 12px 2px">' +
+    '<span style="font-size:8px;font-weight:700;color:' + p.ink + ';opacity:.85;min-width:26px">9:41</span>' +
+    '<span style="width:34px;height:9px;border-radius:5px;background:' + p.ink + ';opacity:.9"></span>' +
+    '<span style="display:flex;gap:3px;align-items:center;min-width:26px;justify-content:flex-end">' +
+      '<span style="display:flex;gap:1.5px;align-items:flex-end">' + bars + '</span>' +
+      '<span style="width:16px;height:8px;border:1px solid ' + p.ink + '88;border-radius:2.5px;padding:1px;display:inline-flex">' +
+        '<span style="width:72%;background:' + p.ink + ';opacity:.85;border-radius:1px"></span></span>' +
+    '</span></div>';
+}
+var TAB_ICONS = {
+  home: '<path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/>',
+  list: '<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/>',
+  stats: '<path d="M5 20V11M10.5 20V5M16 20v-7M21 20H3"/>',
+  profile: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6"/>'
+};
+function tabBar(p,kind){
+  var items = [["home","首页"],["list","列表"],["stats","数据"],["profile","我的"]];
+  return '<div style="display:flex;border-top:1px solid ' + p.ink + '16;background:' + p.surface + 'f2;padding:5px 4px 3px">' +
+    items.map(function(it){
+      var active = it[0] === kind;
+      var color = active ? p.primary : p.ink + "66";
+      return '<span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;color:' + color + '">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TAB_ICONS[it[0]] + '</svg>' +
+        '<span style="font-size:7px;font-weight:' + (active ? "800" : "600") + '">' + it[1] + '</span></span>';
+    }).join("") + '</div>';
+}
+function phoneMockup(s,kind,width){
+  kind = kind || "home"; width = width || 150;
+  var p = pal(s);
+  var screen = kind === "home" ? homeScreen(s,p) : altScreen(s,p,kind);
+  return '<div aria-hidden="true" style="width:' + width + 'px;aspect-ratio:9/18.6;border-radius:' + (width*0.16) + 'px;background:#17181c;padding:' +
+    Math.max(3,width*0.028) + 'px;box-shadow:0 18px 38px rgba(20,20,30,.28),inset 0 0 0 1px rgba(255,255,255,.16);flex-shrink:0;font-family:' + FONT_STACK[s.font] + '">' +
+    '<div style="width:100%;height:100%;border-radius:' + (width*0.135) + 'px;background:' + p.bg + ';overflow:hidden;display:flex;flex-direction:column">' +
+    statusBar(p) +
+    (kind === "home" && width >= 70 ? cityMotif(s,p,width) : '') +
+    '<div style="flex:1;overflow:hidden">' + screen + '</div>' +
+    (width >= 70 ? tabBar(p,kind) : '') +
+    '<div style="display:flex;justify-content:center;padding:3px 0 5px;background:' + (width >= 70 ? p.surface : 'transparent') + '"><span style="width:42px;height:4px;border-radius:2px;background:' + p.ink + ';opacity:.35"></span></div>' +
+    '</div></div>';
+}
+
+/* ── 列表渲染与筛选 ── */
+var SCREENS = [
+  { kind:"home", label:"首页" }, { kind:"list", label:"列表" },
+  { kind:"stats", label:"数据" }, { kind:"profile", label:"我的" }
+];
+var FEATURED_IDS = ["S29","S30","S16","S11","S06","S21","S24","S04"];
+
+function noLabel(s){ return "NO." + s.id.slice(1); }
+function stageBg(s){
+  var p = pal(s);
+  return "background:radial-gradient(430px 300px at 88% -12%," + p.accent + "45,transparent 62%)," +
+    "radial-gradient(400px 330px at -12% 112%," + p.primary + "3d,transparent 62%)," +
+    "linear-gradient(152deg," + p.bg + " 0%," + p.surface + " 135%)";
+}
+function paletteStrip(s, tall){
+  return '<div class="palette-strip' + (tall ? " tall" : "") + '" role="group" aria-label="' + esc(s.name) + ' 色板，点任意一色复制 HEX">' +
+    s.colors.map(function(hex,i){
+      return '<button type="button" data-action="hex" data-hex="' + hex + '" style="background:' + hex +
+        '" aria-label="复制' + COLOR_ROLES[i] + '色值 ' + hex + '" title="' + COLOR_ROLES[i] + ' ' + hex + '"></button>';
+    }).join("") + '</div>';
+}
+function paletteHexRow(s){
+  return '<div class="palette-hex mono" aria-hidden="true">' +
+    s.colors.map(function(hex){ return '<span>' + hex + '</span>'; }).join("") + '</div>';
+}
+function metaHTML(s){
+  return '<div class="meta"><span class="sid mono">' + noLabel(s) + '</span>' +
+    '<span class="badge ' + s.mode + '">' + (s.mode === "dark" ? "深色" : "浅色") + '</span>' +
+    '<span class="cat">' + esc(s.category) + '</span></div>';
+}
+function filtersActive(){
+  return state.query.trim() !== "" || state.mode !== "all" || state.cats.size > 0 || state.favOnly;
+}
+function filteredStyles(){
+  var q = state.query.trim().toLowerCase().replace(/^#/, "");
+  return STYLES.filter(function(s){
+    if (state.mode !== "all" && s.mode !== state.mode) return false;
+    if (state.cats.size > 0 && !state.cats.has(s.category)) return false;
+    if (state.favOnly && !state.favs.has(s.id)) return false;
+    if (!q) return true;
+    var hay = [s.id, s.name, s.tagline, s.category, s.city || "", s.keywords || "", s.elements || "", s.school || "", s.landmark || "", s.life || "", s.eggs || "", s.vibe].concat(s.scenarios)
+      .concat(s.colors.map(function(c){ return c.replace("#",""); }))
+      .join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+}
+
+/* ── 精选大卡 ── */
+function renderFeatured(){
+  var box = document.getElementById("featured");
+  if (filtersActive()) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  var s = byId(state.featuredId) || byId(FEATURED_IDS[0]);
+  var isFav = state.favs.has(s.id);
+  var tabs = FEATURED_IDS.map(function(id){
+    var f = byId(id);
+    return '<button type="button" class="feat-tab" data-action="feat" data-id="' + id +
+      '" aria-pressed="' + (id === s.id) + '" aria-label="精选展示 ' + esc(f.name) + '">' +
+      '<i style="background:' + f.colors[3] + '"></i>' + esc(f.name) + '</button>';
+  }).join("");
+  var thumbs = SCREENS.map(function(sc){
+    return '<button type="button" class="thumb" data-action="feat-screen" data-screen="' + sc.kind +
+      '" aria-pressed="' + (state.featuredScreen === sc.kind) + '" aria-label="预览' + sc.label + '屏">' +
+      '<span class="thumb-phone">' + phoneMockup(s, sc.kind, 132) + '</span><span>' + sc.label + '</span></button>';
+  }).join("");
+  var switcher = SCREENS.map(function(sc){
+    return '<button type="button" data-action="feat-screen" data-screen="' + sc.kind +
+      '" aria-pressed="' + (state.featuredScreen === sc.kind) + '">' + sc.label + '</button>';
+  }).join("");
+  var scenes = s.scenarios.map(function(sc){ return '<span>' + esc(sc) + '</span>'; }).join("");
+  box.innerHTML =
+    '<div class="sec-head"><h2>精选</h2><span class="sub">代表作轮换，上海、北京为青花斗彩城市系列，点缩略图换屏看</span>' +
+      '<div class="feat-tabs" role="group" aria-label="切换精选风格">' + tabs + '</div></div>' +
+    '<article class="feat-card">' +
+      '<div class="feat-info">' +
+        metaHTML(s) +
+        '<h3 class="name">' + esc(s.name) + '</h3>' +
+        '<p class="tag">' + esc(s.tagline) + '</p>' +
+        schoolLineHTML(s) +
+        '<p class="vibe">' + esc(s.vibe) + '。' + esc(s.components) + '</p>' +
+        '<div class="scenes">' + scenes + '</div>' +
+        '<div>' + paletteStrip(s, true) + paletteHexRow(s) + '</div>' +
+        '<div class="actions">' +
+          '<button type="button" class="copy" data-action="copy" data-id="' + s.id + '" aria-label="复制 ' + esc(s.name) + ' 设计规范给 AI">复制给 AI</button>' +
+          '<button type="button" class="view" data-action="open" data-id="' + s.id + '" aria-label="查看 ' + esc(s.name) + ' 详情">查看</button>' +
+          '<button type="button" class="heart-btn" data-action="fav" data-id="' + s.id + '" aria-pressed="' + isFav +
+            '" aria-label="' + (isFav ? "取消收藏 " : "收藏 ") + esc(s.name) + '">' + heartSVG(isFav) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="feat-stage" style="' + stageBg(s) + '">' +
+        (s.motif ? '<div class="feat-art" aria-hidden="true">' + cityArtSVG(s, "xMidYMid meet") + '</div>' : '') +
+        '<div class="texture" style="color:' + s.colors[2] + '26"></div>' +
+        (s.motif ? '' : '<span class="watermark mono" aria-hidden="true" style="color:' + s.colors[2] + '">' + s.id.slice(1) + '</span>') +
+        '<div class="feat-phone">' + phoneMockup(s, state.featuredScreen, 188) + '</div>' +
+        '<div class="thumb-rail" role="group" aria-label="切换预览屏">' + thumbs + '</div>' +
+      '</div>' +
+    '</article>' +
+    '<div class="screen-switch" role="group" aria-label="切换预览屏">' + switcher + '</div>';
+}
+
+/* ── 普通卡片 ── */
+function cardHTML(s){
+  var isFav = state.favs.has(s.id);
+  var second = s.layout === "dashboard" ? "stats" : "list";
+  var stageArt = s.motif
+    ? '<div class="city-art" aria-hidden="true">' + cityArtSVG(s) + '</div>'
+    : '<div class="texture" style="color:' + s.colors[2] + '22"></div>';
+  var duo = s.motif
+    ? '<div class="city-phone" aria-hidden="true">' + phoneMockup(s, "home", 104) + '</div>'
+    : '<div class="duo" aria-hidden="true">' +
+        '<div class="back">' + phoneMockup(s, second, 118) + '</div>' +
+        '<div class="front">' + phoneMockup(s, "home", 134) + '</div>' +
+      '</div>';
+  return '<article class="card">' +
+    '<div class="stage' + (s.motif ? ' city-stage' : '') + '" style="' + stageBg(s) + '">' +
+      stageArt +
+      '<button type="button" class="stage-open" data-action="open" data-id="' + s.id + '" aria-label="查看 ' + esc(s.name) + ' 详情"></button>' +
+      '<span class="no mono">' + noLabel(s) + '</span>' +
+      '<span class="mode-pill ' + s.mode + '">' + (s.mode === "dark" ? "深色" : "浅色") + '</span>' +
+      '<button type="button" class="heart" data-action="fav" data-id="' + s.id + '" aria-pressed="' + isFav +
+        '" aria-label="' + (isFav ? "取消收藏 " : "收藏 ") + esc(s.name) + '">' + heartSVG(isFav) + '</button>' +
+      duo +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="meta"><span class="cat">' + esc(s.category) + '</span>' +
+        '<span class="sid mono" style="margin-left:auto">' + noLabel(s) + '</span></div>' +
+      '<button type="button" class="title-btn" data-action="open" data-id="' + s.id + '" aria-label="打开 ' + esc(s.name) + '">' +
+        '<span class="name">' + esc(s.name) + '</span>' +
+        '<span class="tag">' + esc(s.tagline) + '</span>' +
+      '</button>' +
+      schoolLineHTML(s) +
+      paletteStrip(s, false) +
+      '<div class="actions">' +
+        '<button type="button" class="copy" data-action="copy" data-id="' + s.id + '" aria-label="复制 ' + esc(s.name) + ' 设计规范给 AI">复制给 AI</button>' +
+        '<button type="button" class="view" data-action="open" data-id="' + s.id + '" aria-label="查看 ' + esc(s.name) + '">查看</button>' +
+      '</div>' +
+    '</div></article>';
+}
+
+function renderChips(){
+  var html = '<button type="button" class="chip" data-cat="" aria-pressed="' + (state.cats.size === 0) + '">全部<span class="n mono">' + STYLES.length + '</span></button>';
+  CATEGORIES.forEach(function(c){
+    var count = STYLES.filter(function(s){ return s.category === c; }).length;
+    html += '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + state.cats.has(c) + '">' +
+      esc(c) + '<span class="n mono">' + count + '</span></button>';
+  });
+  document.getElementById("chips").innerHTML = html;
+}
+
+function renderFavToggle(){
+  var btn = document.getElementById("fav-toggle");
+  btn.setAttribute("aria-pressed", String(state.favOnly));
+  btn.innerHTML = heartSVG(state.favOnly) + " 收藏" + (state.favs.size > 0 ? " " + state.favs.size : "");
+}
+
+function render(){
+  renderChips();
+  renderFavToggle();
+  renderFeatured();
+  var list = filteredStyles();
+  document.getElementById("count").textContent = list.length === STYLES.length
+    ? "全部 " + STYLES.length + " 套 · 点色板条复制 HEX，点卡片看四屏详情"
+    : "筛出 " + list.length + " 套";
+  var box = document.getElementById("results");
+  if (list.length === 0) {
+    var noFav = state.favOnly && state.favs.size === 0;
+    box.innerHTML = '<div class="empty"><h2 class="serif">' + (noFav ? "还没收藏任何风格" : "没有符合的风格") + '</h2>' +
+      '<p>' + (noFav ? "在卡片上点爱心收藏喜欢的风格，做页面前先从收藏里挑。" : "换个关键词，或清掉筛选看看全部。") + '</p>' +
+      '<button type="button" class="btn-primary" data-action="clear">清除筛选</button></div>';
+  } else {
+    box.innerHTML = '<div class="grid">' + list.map(cardHTML).join("") + '</div>';
+  }
+}
+
+/* ── 详情 ── */
+function openDetail(s){
+  state.selected = s;
+  var isFav = state.favs.has(s.id);
+  var screens = SCREENS.map(function(sc){
+    return '<figure>' + phoneMockup(s, sc.kind, 132) +
+      '<figcaption>' + sc.label + '</figcaption></figure>';
+  }).join("");
+  var scenes = s.scenarios.map(function(sc){ return '<span>' + esc(sc) + '</span>'; }).join("");
+  var specRows = (s.school ? [["派系", s.school + "（18 城统一：白瓷底 + 钴蓝淡描 + 本地淡彩 ≤20%）"],
+    ["地标", s.landmark + "。本地生活：" + s.life + "。"],
+    ["找彩蛋", "上方插画里藏了：" + s.eggs + "。放大找找看，本地人一眼认。"]] : []).concat([
+    ["气质", s.vibe + "。"],
+    ["字体", s.fontSpec],
+    ["间距与圆角", s.spacing + "。圆角统一 " + s.radius + "px" + (s.radius === 0 ? "（直角）" : "") + "。"],
+    ["组件", s.components],
+    ["禁忌", s.taboos]
+  ]).map(function(pair){
+    return '<div><dt>' + pair[0] + '</dt><dd>' + esc(pair[1]) + '</dd></div>';
+  }).join("");
+
+  document.getElementById("sheet").innerHTML =
+    '<div class="sheet-head"><div class="grow">' +
+      '<div class="meta"><span class="sid mono">' + noLabel(s) + '</span>' +
+      '<span class="badge light">' + esc(s.category) + ' · ' + (s.mode === "dark" ? "深色" : "浅色") + '</span></div>' +
+      '<h2>' + esc(s.name) + '</h2><p class="tag">' + esc(s.tagline) + '</p></div>' +
+      '<button type="button" class="icon-btn" data-action="fav" data-id="' + s.id + '" aria-pressed="' + isFav +
+        '" aria-label="' + (isFav ? "取消收藏 " : "收藏 ") + esc(s.name) + '">' + heartSVG(isFav) + '</button>' +
+      '<button type="button" class="icon-btn" data-action="close" aria-label="关闭" id="sheet-close">✕</button>' +
+    '</div>' +
+    '<div class="sheet-body">' +
+      (s.motif ? '<div class="detail-art">' + cityArtSVG(s) + '</div>' : '') +
+      '<div class="screens' + (s.motif ? ' city' : '') + '" style="' + stageBg(s) + '">' +
+        '<div class="texture" style="color:' + s.colors[2] + '26"></div>' + screens + '</div>' +
+      '<h3>色板 · 点任意一色复制 HEX</h3>' + paletteStrip(s, true) + paletteHexRow(s) +
+      '<h3>适用场景</h3><div class="scenes">' + scenes + '</div>' +
+      '<h3>规范要点</h3><dl class="spec">' + specRows + '</dl>' +
+      '<h3>复制给 AI 的规范原文</h3><pre class="prompt">' + esc(buildPrompt(s)) + '</pre>' +
+    '</div>' +
+    '<div class="sheet-foot">' +
+      '<button type="button" class="copy" data-action="copy" data-id="' + s.id + '" aria-label="复制 ' + esc(s.name) + ' 设计规范给 AI">复制给 AI</button>' +
+      '<button type="button" class="dl" data-action="download" data-id="' + s.id + '" aria-label="下载 ' + esc(s.name) + ' 设计规范">↓ 下载规范</button>' +
+      '<button type="button" class="back" data-action="close">返回</button>' +
+    '</div>';
+  document.getElementById("sheet").setAttribute("aria-label", s.name + " 详情");
+  document.getElementById("overlay").hidden = false;
+  document.body.style.overflow = "hidden";
+  var closeBtn = document.getElementById("sheet-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeDetail(){
+  state.selected = null;
+  document.getElementById("overlay").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function toggleFav(id){
+  if (state.favs.has(id)) { state.favs.delete(id); showToast("已取消收藏"); }
+  else { state.favs.add(id); showToast("已收藏"); }
+  render();
+  if (state.selected && state.selected.id === id) {
+    var keep = state.selected;
+    openDetail(keep);
+  }
+}
+
+function copyPrompt(s){
+  copyText(buildPrompt(s)).then(function(ok){
+    showToast(ok ? "已复制「" + s.name + "」规范，粘贴给 AI 即可" : "复制失败，请打开详情手动复制");
+  });
+}
+function copyHex(hex){
+  copyText(hex).then(function(ok){ showToast(ok ? "已复制 " + hex : "复制失败"); });
+}
+function downloadOne(s){
+  downloadText(s.id + "-" + s.name.replace(/\s+/g, "-") + "-设计规范.md", singleMarkdown(s));
+  showToast("已下载「" + s.name + "」规范");
+}
+function downloadAll(){
+  downloadText("UI风格库-全部" + STYLES.length + "套设计规范.md", allMarkdown());
+  showToast("已下载全部 " + STYLES.length + " 套规范");
+}
+function clearFilters(){
+  state.query = ""; state.mode = "all"; state.cats = new Set(); state.favOnly = false;
+  document.getElementById("search").value = "";
+  syncModeButtons();
+  render();
+}
+function syncModeButtons(){
+  var btns = document.querySelectorAll("#mode-group button");
+  btns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === state.mode)); });
+}
+
+/* ── 事件 ── */
+document.addEventListener("click", function(e){
+  var chip = e.target.closest("[data-cat]");
+  if (chip) {
+    var cat = chip.getAttribute("data-cat");
+    if (!cat) state.cats = new Set();
+    else if (state.cats.has(cat)) state.cats.delete(cat);
+    else state.cats.add(cat);
+    render();
+    return;
+  }
+  var modeBtn = e.target.closest("#mode-group button");
+  if (modeBtn) {
+    state.mode = modeBtn.getAttribute("data-mode");
+    syncModeButtons();
+    render();
+    return;
+  }
+  var el = e.target.closest("[data-action]");
+  if (!el) return;
+  var action = el.getAttribute("data-action");
+  var id = el.getAttribute("data-id");
+  if (action === "open") openDetail(byId(id));
+  else if (action === "close") closeDetail();
+  else if (action === "fav") toggleFav(id);
+  else if (action === "copy") copyPrompt(byId(id));
+  else if (action === "download") downloadOne(byId(id));
+  else if (action === "hex") copyHex(el.getAttribute("data-hex"));
+  else if (action === "clear") clearFilters();
+  else if (action === "feat") { state.featuredId = id; state.featuredScreen = "home"; renderFeatured(); }
+  else if (action === "feat-screen") { state.featuredScreen = el.getAttribute("data-screen"); renderFeatured(); }
+});
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.query = e.target.value;
+  render();
+});
+document.getElementById("fav-toggle").addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  render();
+});
+document.getElementById("random").addEventListener("click", function(){
+  var pool = filteredStyles();
+  if (pool.length === 0) pool = STYLES;
+  openDetail(pool[Math.floor(Math.random() * pool.length)]);
+});
+document.getElementById("download-all").addEventListener("click", downloadAll);
+document.getElementById("download-all-2").addEventListener("click", downloadAll);
+document.getElementById("scrim").addEventListener("click", closeDetail);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !document.getElementById("overlay").hidden) closeDetail();
+});
+
+render();
+</script>
+</body>
+</html>
